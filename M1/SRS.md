@@ -159,14 +159,20 @@ This feature allows residents to view their current status of the maintenance re
 
 ### 4.3.2 Stimulus/Response Sequences
 -The resident opens their maintenance requests.
+
 -The system displays the resident's requests with their current statuses.
+
 -The resident selects a specific maintenance request.
+
 -The system displays the current status and progress of the selected request.
+
 -When the status of a request changes , the system updates the request status and sends an update to the resident. 
 
 ### 4.3.3 Functional Requirements
 REQ-7: The system should allow residents to view the current status of their maintenance requests. (FR) 
+
 REQ-8: The system should display a status update or change to the resident within 10 seconds from when the actual status was changed. (NFR) 
+
 REQ-9: The system should only give access to the maintenance request status to the resident who owns it. (NFR) 
 
 
