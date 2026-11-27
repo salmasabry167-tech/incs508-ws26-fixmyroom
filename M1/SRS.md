@@ -129,8 +129,6 @@ Copyright © 1999 by Karl E. Wiegers. Permission is granted to use, modify, and 
 
 # 4. System Features
 
-> <This template illustrates organizing the functional requirements for the product by system features, the major services provided by the product. You may prefer to organize this section by use case, mode of operation, user class, object class, functional hierarchy, or combinations of these, whatever makes the most logical sense for your product.>
-
 ## 4.1 System Feature 1
 
 > <Don’t really say “System Feature 1.” State the feature name in just a few words.>
@@ -153,7 +151,25 @@ REQ-1:
 
 REQ-2:
 
-## 4.2 System Feature 2 (and so on)
+## 4.3 System Feature 3
+Tracking Request Status
+
+### 4.3.1 Description and Priority
+This feature allows residents to view their current status of the maintenance requests they make and they also receive updates when the status is changed so it helps them stay updated about their requests. This feature has high priority 
+
+### 4.3.2 Stimulus/Response Sequences
+-The resident opens their maintenance requests.
+-The system displays the resident's requests with their current statuses.
+-The resident selects a specific maintenance request.
+-The system displays the current status and progress of the selected request.
+-When the status of a request changes , the system updates the request status and sends an update to the resident. 
+
+### 4.3.3 Functional Requirements
+REQ-7: The system should allow residents to view the current status of their maintenance requests. (FR) 
+REQ-8: The system should display a status update or change to the resident within 10 seconds from when the actual status was changed. (NFR) 
+REQ-9: The system should only give access to the maintenance request status to the resident who owns it. (NFR) 
+
+
 
 # 5. Other Nonfunctional Requirements
 
