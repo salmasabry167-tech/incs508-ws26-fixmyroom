@@ -87,7 +87,7 @@ Our refrence title is FixMyRoom maintance Requests for student Housing date is w
 
 ## 2.1 Product Perspective
 
-> <Describe the context and origin of the product being specified in this SRS. For example, state whether this product is a follow-on member of a product family, a replacement for certain existing systems, or a new, self-contained product. If the SRS defines a component of a larger system, relate the requirements of the larger system to the functionality of this software and identify interfaces between the two. A simple diagram that shows the major components of the overall system, subsystem interconnections, and external interfaces can be helpful.>
+CampusLiving Berlin  currently uses emails and paper forms to receive maintenance requests this causes requests to get lost , duplicated or remain unanswered FixMyRoom is a new software system that replaces the existing manual reporting process residents submit maintenance reports caretaker repair the problem external contractor handle larger jobs the housing office handles complaints and costs management receives reports and approves budgets
 
 ## 2.2 Product Functions
 
