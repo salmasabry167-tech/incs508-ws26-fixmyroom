@@ -214,7 +214,8 @@ REQ-8: The system should display a status update or change to the resident withi
 
 REQ-9: The system should only give access to the maintenance request status to the resident who owns it. (NFR) 
 
-## 4.4 Closing Requests
+## 4.4 System Feature 4
+Closing Request
 
 ### 4.4.1 Description and Priority
 This feature gives the caretaker ability to record the maintenance task that has been completed ,what was repaired, how long it took, and the caretaker's name.Then when the resident checks the repair they record weather the repair was fixed or not.If the repair is fixed the system closes the request, if it was not fixed the request remains open.
@@ -245,7 +246,8 @@ REQ-11: As a resident i should be able to record on the system wether the repair
 REQ-12: If the resident confirms that the repair was done as a system they should close the request , If it was not fixed the request must remain open (FR)
 
 
-## 4.5 Management Reports
+## 4.5 System Feature 5
+Management Reports
 
 ### 4.5.1 Description and Priority
 This feature lets the housing management see how the maintenance work is going. They can check how many requests came in, how many are finished, how many are still open, how long repairs usually take, and how much work each caretaker or contractor has done. It helps management notice problems that keep repeating in the same building and decide where more help is needed. This feature has medium priority, because the maintenance process can work without it, but management needs it to make good decisions.
@@ -266,7 +268,7 @@ This feature lets the housing management see how the maintenance work is going. 
 
 - If the export fails, the system tells the user and keeps the report on the screen.
 
-### 4.4.3 Functional Requirements
+### 4.5.3 Functional Requirements
 
 REQ-13: The system should let management create a report by choosing the report type, the time period, and optional filters like building or status. (FR)
 
