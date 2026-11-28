@@ -130,6 +130,7 @@ Management: How to view performance reports.
 ## 2.7 Assumptions and Dependencies
 Assumptions:
 The residents have access to the internet and a device to submit maintenance requests and residents provide correct information when reporting a problem also residents have valid email addresses to receive confirmation emails and caretaker and the head caretaker can access the system during their work and management will have access to the reports and performance information they need.
+
 Dependencies: 
  Email service is needed to send confirmation and notification emails and internet connection is needed to access the web- based system and database is needed to store maintenance requests , resident information and repair records.
 
