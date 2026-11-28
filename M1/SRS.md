@@ -140,20 +140,21 @@ Dependencies:
 # 3. External Interface Requirements
 
 ## 3.1 User Interfaces
+FixMyRoom will have a simple web interface that can be used by residents, caretakers, housing-office staff, and management.
+Users will log in using their Google account or their university email and password , then the interface will show different options depending on the user's role. The system will provide pages for reporting maintenance problems, managing requests, tracking request status, closing requests, and viewing reports. It will use buttons , menus forms and messages and it will also show error messages which means that the interface is responsive. 
 
-> <Describe the logical characteristics of each interface between the software product and the users. This may include sample screen images, any GUI standards or product family style guides that are to be followed, screen layout constraints, standard buttons and functions (e.g., help) that will appear on every screen, keyboard shortcuts, error message display standards, and so on. Define the software components for which a user interface is needed. Details of the user interface design should be documented in a separate user interface specification.>
 
 ## 3.2 Hardware Interfaces
-
-> <Describe the logical and physical characteristics of each interface between the software product and the hardware components of the system. This may include the supported device types, the nature of the data and control interactions between the software and the hardware, and communication protocols to be used.>
+The system can be used or is compatible with desktops , laptops or even mobile phones. The users will access the system through a web browser and the device will send the inputs of the user to the system through a network connection and receive the correct information needed. System is simple and easy to use , no special hardware required. 
 
 ## 3.3 Software Interfaces
-
-> <Describe the connections between this product and other specific software components (name and version), including databases, operating systems, tools, libraries, and integrated commercial components. Identify the data items or messages coming into the system and going out and describe the purpose of each. Describe the services needed and the nature of communications. Refer to documents that describe detailed application programming interface protocols. Identify data that will be shared across software components. If the data sharing mechanism must be implemented in a specific way (for example, use of a global data area in a multitasking operating system), specify this as an implementation constraint.>
+The system will use REACT for the frontend part , Node.js for the backend and PostgreSQL for the database. The frontend will communicate with the backend to send and receive information like maintenance requests , user information , assignments and schedules. The backend stores and receives system information from the database. Emails will be used to send notifications to users and system will use university email/password for authentication 
 
 ## 3.4 Communications Interfaces
+The system will use HTTPS for communication between the user's device and the FixMyRoom system and will use REST for communication between the frontend and backend. System will use network communication to manage information like maintenance requests, assignments, status updates, and reports. The system will also support notifications to users when maintenance information is updated.
 
-> <Describe the requirements associated with any communications functions required by this product, including e-mail, web browser, network server communications protocols, electronic forms, and so on. Define any pertinent message formatting. Identify any communication standards that will be used, such as FTP or HTTP. Specify any communication security or encryption issues, data transfer rates, and synchronization mechanisms.>
+
+
 
 # 4. System Features
 
@@ -344,15 +345,58 @@ Maintainability: System should be structured so that changes to one part of the 
 # 6. Other Requirements
 
 
-# Appendix A: Glossary
+## Appendix A: Glossary
 
-> <Define all the terms necessary to properly interpret the SRS, including acronyms and abbreviations. You may wish to build a separate glossary that spans multiple projects or the entire organization, and just include terms specific to a single project in each SRS.>
+# FixMyRoom
+The maintenance request management system used by CampusLiving Berlin.
+
+# Maintenance Request
+A request made by a resident to report a maintenance problem.
+
+# Resident
+A student living in the residence who can report maintenance requests.
+
+# Caretaker
+A person responsible for maintenance work.
+
+# Head Caretaker
+The person who assigns, prioritizes, and schedules maintenance work.
+
+# External Contractor
+An external person or company that handles larger maintenance jobs.
+
+# Housing Office
+The office that handles complaints, contracts, and maintenance costs.
+
+# Management
+The people responsible for monitoring maintenance performance and approving budgets.
+
+# FR
+Functional Requirement, which describes what the system should do.
+
+# NFR
+Non-Functional Requirement, which describes a quality the system should have.
+
+# SRS
+Software Requirements Specification.
+
+# HTTPS
+A secure way of communicating between the user's device and the system.
+
+# REST
+A way for the frontend and backend to communicate with each other.
 
 # Appendix B: Analysis Models
 
-> <Optionally, include any pertinent analysis models, such as data flow diagrams, class diagrams, state-transition diagrams, or entity-relationship diagrams.>
+No analysis models are included in this version of the SRS.
 
 # Appendix C: To Be Determined List
 
-> <Collect a numbered list of the TBD (to be determined) references that remain in the SRS so they can be tracked to closure.>
+-The current process used by caretakers and external contractors.
+
+-Who pays for different types of maintenance work.
+
+-The supported languages of the system.
+
+-Additional information about users and stakeholders. 
 
