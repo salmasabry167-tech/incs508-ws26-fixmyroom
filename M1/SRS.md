@@ -73,7 +73,11 @@ This SRS document should be read by Developers , project managers , testers ,sta
 
 ## 1.4 Product Scope
 
-> <Provide a short description of the software being specified and its purpose, including relevant benefits, objectives, and goals. Relate the software to corporate goals or business strategies. If a separate vision and scope document is available, refer to it rather than duplicating its contents here.>
+FixMyRoom is a web-based maintenance request management system that's intended for CampusLiving Berlin it manages the maintenance requests in the student residence buildings it improves process by replacing email and paper-based reporting, reduce the lost and duplicate reports, make assignments and scheduling easier, allow residents to track their requests and help management to monitor maintenance performance and close the requests also our business goals 
+- BG1: No maintenance request gets lost
+- BG2: Urgent problems are fixed faster
+- BG3: Residents know the status of their requests
+- BG4: Management can measure how quickly requests are handled
 
 ## 1.5 References
 
