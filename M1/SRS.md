@@ -130,26 +130,27 @@ Copyright © 1999 by Karl E. Wiegers. Permission is granted to use, modify, and 
 # 4. System Features
 
 ## 4.1 System Feature 1
-
-> <Don’t really say “System Feature 1.” State the feature name in just a few words.>
+Reporting a problem 
 
 ### 4.1.1 Description and Priority
-
-> <Provide a short description of the feature and indicate whether it is of High, Medium, or Low priority. You could also include specific priority component ratings, such as benefit, penalty, cost, and risk (each rated on a relative scale from a low of 1 to a high of 9).>
+This feature has a high priority as it states the problems and make the whole maintenance process easier, and residents will use this feature to report their maintenance issues and make sure their problems received by the housing office by a confirmation mail
 
 ### 4.1.2 Stimulus/Response Sequences
-
-> <List the sequences of user actions and system responses that stimulate the behavior defined for this feature. These will correspond to the dialog elements associated with use cases.>
+-Residents open the reporting form
+-Residents fill the required information and submit the report
+-System validate the infromation
+-If information missing or invalid system display an error
+-If there is a duplicate the system display a warning
+-Residents can continue submitting regarding the warning
+-System submit the report, generate reference number and display confirmation
+-System sends confirmation email or inform the resident if sending failed
 
 ### 4.1.3 Functional Requirements
+REQ-1:The resident should fill the email (first time use) building ,floor number room/shared area details ,problem description and optional photo(FR)
 
-> <Itemize the detailed functional requirements associated with this feature. These are the software capabilities that must be present in order for the user to carry out the services provided by the feature, or to execute the use case. Include how the product should respond to anticipated error conditions or invalid inputs. Requirements should be concise, complete, unambiguous, verifiable, and necessary. Use “TBD” as a placeholder to indicate when necessary information is not yet available.>
+REQ-2:The system should check the first time resident's email and all mandatory fields if not complete show error and prevent submission and check the duplicate by comparing the information display possible duplicate warning before submission but all resident to continue(FR)
 
-> <Each requirement should be uniquely identified with a sequence number or a meaningful tag of some kind.>
-
-REQ-1:
-
-REQ-2:
+REQ-3:The system should show submission confirmation and reference number and confirmation mail with the refrence number if mail not sent inform the resident while keeping the report(FR)
 
 ## 4.3 System Feature 3
 Tracking Request Status
