@@ -61,7 +61,7 @@ Copyright © 1999 by Karl E. Wiegers. Permission is granted to use, modify, and 
 
 ## 1.1 Purpose
 
-> <Identify the product whose software requirements are specified in this document, including the revision or release number. Describe the scope of the product that is covered by this SRS, particularly if this SRS describes only part of the system or a single subsystem.>
+The purpose of this document is to present a detailed description of FixMyRoom maintenance request management system. The document covers the five features: reporting, assigning and scheduling, tracking, closing, and management reports. The interfaces of the system, what the system will do, the constraints under which it must operate and how the system will react to external stimuli. This document is intended for both the stakeholders and the developers of the system. This SRS document iss being submitted to CampusLiving Berlin for approval.
 
 ## 1.2 Document Conventions
 
