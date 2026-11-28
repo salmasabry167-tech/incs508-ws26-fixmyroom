@@ -118,8 +118,11 @@ FixMyRoom has three constraints:
 - Limited Budget: Developers must make the best use of the available financial resources when developing FixMyRoom.
 
 ## 2.6 User Documentation
-
-> <List the user documentation components (such as user manuals, on-line help, and tutorials) that will be delivered along with the software. Identify any known user documentation delivery formats or standards.>
+FixMyRoom provides a PDF user guide that explains the main functions of the system for each user role:
+Residents: How to submit and track maintenance requests.
+Head Caretaker: How to assign, prioritize, and schedule work.
+Caretakers: How to view assigned tasks and record repairs.
+Management: How to view performance reports.
 
 ## 2.7 Assumptions and Dependencies
 
