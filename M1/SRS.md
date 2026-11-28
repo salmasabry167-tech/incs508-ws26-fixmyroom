@@ -90,8 +90,17 @@ Our refrence title is FixMyRoom maintance Requests for student Housing date is w
 CampusLiving Berlin  currently uses emails and paper forms to receive maintenance requests this causes requests to get lost , duplicated or remain unanswered FixMyRoom is a new software system that replaces the existing manual reporting process residents submit maintenance reports caretaker repair the problem external contractor handle larger jobs the housing office handles complaints and costs management receives reports and approves budgets
 
 ## 2.2 Product Functions
+FixMyRoom includes five main functions:
 
-> <Summarize the major functions the product must perform or must let the user perform. Details will be provided in Section 3, so only a high level summary (such as a bullet list) is needed here. Organize the functions to make them understandable to any reader of the SRS. A picture of the major groups of related requirements and how they relate, such as a top level data flow diagram or object class diagram, is often effective.>
+.Reporting a Problem: Explain what residents can submit and where problems can occur.
+
+.Assigning and Scheduling Work: Explain who assigns requests and schedules maintenance.
+
+.Tracking Request Status: Explain how residents follow their requests.
+
+.Closing Requests: Explain how repair details are recorded and how residents confirm the repair.
+
+.Management Reports: Explain how management monitors maintenance performance.
 
 ## 2.3 User Classes and Characteristics
 
