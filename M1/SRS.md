@@ -120,13 +120,18 @@ FixMyRoom has three constraints:
 ## 2.6 User Documentation
 FixMyRoom provides a PDF user guide that explains the main functions of the system for each user role:
 Residents: How to submit and track maintenance requests.
+
 Head Caretaker: How to assign, prioritize, and schedule work.
+
 Caretakers: How to view assigned tasks and record repairs.
+
 Management: How to view performance reports.
 
 ## 2.7 Assumptions and Dependencies
-
-> <List any assumed factors (as opposed to known facts) that could affect the requirements stated in the SRS. These could include third-party or commercial components that you plan to use, issues around the development or operating environment, or constraints. The project could be affected if these assumptions are incorrect, are not shared, or change. Also identify any dependencies the project has on external factors, such as software components that you intend to reuse from another project, unless they are already documented elsewhere (for example, in the vision and scope document or the project plan).>
+Assumptions:
+The residents have access to the internet and a device to submit maintenance requests and residents provide correct information when reporting a problem also residents have valid email addresses to receive confirmation emails and caretaker and the head caretaker can access the system during their work and management will have access to the reports and performance information they need.
+Dependencies: 
+ Email service is needed to send confirmation and notification emails and internet connection is needed to access the web- based system and database is needed to store maintenance requests , resident information and repair records.
 
 # 3. External Interface Requirements
 
