@@ -92,15 +92,15 @@ CampusLiving Berlin  currently uses emails and paper forms to receive maintenanc
 ## 2.2 Product Functions
 FixMyRoom includes five main functions:
 
-.Reporting a Problem: Explain what residents can submit and where problems can occur.
+-Reporting a Problem: Explain what residents can submit and where problems can occur.
 
-.Assigning and Scheduling Work: Explain who assigns requests and schedules maintenance.
+-Assigning and Scheduling Work: Explain who assigns requests and schedules maintenance.
 
-.Tracking Request Status: Explain how residents follow their requests.
+-Tracking Request Status: Explain how residents follow their requests.
 
-.Closing Requests: Explain how repair details are recorded and how residents confirm the repair.
+-Closing Requests: Explain how repair details are recorded and how residents confirm the repair.
 
-.Management Reports: Explain how management monitors maintenance performance.
+-Management Reports: Explain how management monitors maintenance performance.
 
 ## 2.3 User Classes and Characteristics
 
