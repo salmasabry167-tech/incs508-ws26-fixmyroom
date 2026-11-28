@@ -137,12 +137,19 @@ This feature has a high priority as it states the problems and make the whole ma
 
 ### 4.1.2 Stimulus/Response Sequences
 -Residents open the reporting form
+
 -Residents fill the required information and submit the report
+
 -System validate the infromation
+
 -If information missing or invalid system display an error
+
 -If there is a duplicate the system display a warning
+
 -Residents can continue submitting regarding the warning
+
 -System submit the report, generate reference number and display confirmation
+
 -System sends confirmation email or inform the resident if sending failed
 
 ### 4.1.3 Functional Requirements
@@ -151,6 +158,33 @@ REQ-1:The resident should fill the email (first time use) building ,floor number
 REQ-2:The system should check the first time resident's email and all mandatory fields if not complete show error and prevent submission and check the duplicate by comparing the information display possible duplicate warning before submission but all resident to continue(FR)
 
 REQ-3:The system should show submission confirmation and reference number and confirmation mail with the refrence number if mail not sent inform the resident while keeping the report(FR)
+
+## 4.2 System feature 2 
+Assigning and scheduling work
+
+### 4.2.1 Description and Priority
+This feature has a high priority as it let the head caretaker assign the work to caretaker or external contractor and schedule the maintenance work it allow them also to prioritize the maintenance requests
+
+### 4.1.2 Stimulus/Response Sequences
+-The head caretaker view the maintenance requests and prioritizes them
+
+-The system saves the assigned priority 
+
+-The head caretaker assigns the requests to either a caretaker or external contractor
+
+-The system saves and displays the assigned person 
+
+-The head caretaker schedules the maintenance work
+
+-The system displays the scheduled date and time
+
+### 4.2.3 Functional Requirements
+REQ-4: the system should allow the head caretaker to view and assign the maintenance requests to either a caretaker or external contractor (FR)
+
+REQ-5:the system should allow the head caretaker to schedule the maintenance work date and time (FR)
+
+REQ-6:the system should allow the head caretaker to prioritize the maintenance  requests(FR)
+
 
 ## 4.3 System Feature 3
 Tracking Request Status
