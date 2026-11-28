@@ -107,7 +107,7 @@ According to FixMyRoom there is many user classes as Residents : they report pro
 
 ## 2.4 Operating Environment
 
-> <Describe the environment in which the software will operate, including the hardware platform, operating system and versions, and any other software components or applications with which it must peacefully coexist.>
+FixMyRoom is a web based system  could work on laptops, smartphones or computers its operating system is windows, macOS, Android or iOS its a web browser work on chrome and safari.
 
 ## 2.5 Design and Implementation Constraints
 
