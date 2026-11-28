@@ -347,43 +347,43 @@ Maintainability: System should be structured so that changes to one part of the 
 
 ## Appendix A: Glossary
 
-# FixMyRoom
+FixMyRoom:
 The maintenance request management system used by CampusLiving Berlin.
 
-# Maintenance Request
+Maintenance Request:
 A request made by a resident to report a maintenance problem.
 
-# Resident
+Resident:
 A student living in the residence who can report maintenance requests.
 
-# Caretaker
+Caretaker:
 A person responsible for maintenance work.
 
-# Head Caretaker
+Head Caretaker:
 The person who assigns, prioritizes, and schedules maintenance work.
 
-# External Contractor
+External Contractor:
 An external person or company that handles larger maintenance jobs.
 
-# Housing Office
+Housing Office:
 The office that handles complaints, contracts, and maintenance costs.
 
-# Management
+Management:
 The people responsible for monitoring maintenance performance and approving budgets.
 
-# FR
+FR:
 Functional Requirement, which describes what the system should do.
 
-# NFR
+NFR:
 Non-Functional Requirement, which describes a quality the system should have.
 
-# SRS
+SRS:
 Software Requirements Specification.
 
-# HTTPS
+HTTPS:
 A secure way of communicating between the user's device and the system.
 
-# REST
+REST:
 A way for the frontend and backend to communicate with each other.
 
 # Appendix B: Analysis Models
