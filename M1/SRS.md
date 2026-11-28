@@ -178,27 +178,34 @@ REQ-9: The system should only give access to the maintenance request status to t
 ## 4.4 Closing Requests
 
 ### 4.4.1 Description and Priority
-
-[Write a short description of what your Closing Requests feature does.]
-[State the priority: High/Medium/Low.]
+This feature gives the caretaker ability to record the maintenance task that has been completed ,what was repaired, how long it took, and the caretaker's name.Then when the resident checks the repair they record weather the repair was fixed or not.If the repair is fixed the system closes the request, if it was not fixed the request remains open.
+This feature has high priority.
 
 ### 4.4.2 Stimulus/Response Sequences
 
-- [Caretaker completes the repair.]
-- [Caretaker records the repair information.]
-- [Resident is notified that the repair is complete.]
-- [Resident checks the repair.]
-- [Resident indicates whether the repair was fixed.]
-- [If the repair was fixed, the system closes the request.]
-- [If the repair was not fixed, the system keeps the request open.]
+- Caretaker completes the repair
+
+- Caretaker records the repair information.
+
+- Resident is notified that the repair is complete.
+
+- Resident checks the repair.
+
+- Resident indicates whether the repair was fixed.
+
+- If the repair was fixed, the system closes the request.
+
+- If the repair was not fixed, the system keeps the request open.
 
 ### 4.4.3 Functional Requirements
 
-REQ-10: As a Caretake they should be able to record what exactly the repair was, how long it took to repair it and their name (the caretake who completed the job) after the repair is made. (FR)
+REQ-10: As a Caretaker they should be able to record what exactly the repair was, how long it took to repair it and their name (the caretake who completed the job) after the repair is made. (FR)
 
-REQ-11: As a resident i should be able to record on the system weather the repair was made or not. (FR)
+REQ-11: As a resident i should be able to record on the system wether the repair was made or not. (FR)
 
 REQ-12: If the resident confirms that the repair was done as a system they should close the request , If it was not fixed the request must remain open (FR)
+
+
 
 # 5. Other Nonfunctional Requirements
 
