@@ -69,7 +69,7 @@ This document uses bold font for heading and subheading and the main sections fo
 
 ## 1.3 Intended Audience and Reading Suggestions
 
-> <Describe the different types of reader that the document is intended for, such as developers, project managers, marketing staff, users, testers, and documentation writers. Describe what the rest of this SRS contains and how it is organized. Suggest a sequence for reading the document, beginning with the overview sections and proceeding through the sections that are most pertinent to each reader type.>
+This SRS document should be read by Developers , project managers , testers ,stakeholders , residents and caretakers and head caretakers. This SRS document organized into the introduction then overall description ,  external interface requirements , system features and other requirements our suggested reading sequence for Developers is : Overall description , External interface requirements, System features and for Testers : System features and for the Project Manager : Purpose , Scope priorities and Requirements and  the Stakeholders Managers: Purpose, Overall description and System features and for the Residents and caretakers: the features related to their roles
 
 ## 1.4 Product Scope
 
