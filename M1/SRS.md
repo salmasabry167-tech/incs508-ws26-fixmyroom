@@ -65,7 +65,7 @@ The purpose of this document is to present a detailed description of FixMyRoom m
 
 ## 1.2 Document Conventions
 
-> <Describe any standards or typographical conventions that were followed when writing this SRS, such as fonts or highlighting that have special significance. For example, state whether priorities for higher-level requirements are assumed to be inherited by detailed requirements, or whether every requirement statement is to have its own priority.>
+This document uses bold font for heading and subheading and the main sections follow a numbered structure and the stimulus/response sequences uses bullet points and each feature has a unique f1 to f5 and each functional requirement has unique identifier R01 to R15and labelled as FR, NFR or C and the features priorities are identified as High, Medium or Low and requirements follow the features priority
 
 ## 1.3 Intended Audience and Reading Suggestions
 
