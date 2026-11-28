@@ -2,15 +2,15 @@
 
 for
 
-# `<Project>`
+# FixMyRoom
 
 **Version 1.0 approved**
 
-**Prepared by `<author>`**
+**Prepared by `Hagar osama ,Maha gad, Salma sabry , Marwan moataz , Mariam hatem, Mohanad hany ,yassin amr`**
 
-**`<organization>`**
+**`CampusLiving Berlin`**
 
-**`<date created>`**
+**`29 November 2026 `**
 
 Copyright © 1999 by Karl E. Wiegers. Permission is granted to use, modify, and distribute this document.
 
@@ -40,7 +40,10 @@ Copyright © 1999 by Karl E. Wiegers. Permission is granted to use, modify, and 
   - 3.4 Communications Interfaces
 - 4. System Features
   - 4.1 System Feature 1
-  - 4.2 System Feature 2 (and so on)
+  - 4.2 System Feature 2
+  - 4.3 System Feature 3
+  - 4.4 System Feature 4
+  - 4.5 System Feature 5
 - 5. Other Nonfunctional Requirements
   - 5.1 Performance Requirements
   - 5.2 Safety Requirements
