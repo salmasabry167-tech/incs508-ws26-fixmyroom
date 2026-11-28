@@ -245,6 +245,35 @@ REQ-11: As a resident i should be able to record on the system wether the repair
 REQ-12: If the resident confirms that the repair was done as a system they should close the request , If it was not fixed the request must remain open (FR)
 
 
+## 4.5 Management Reports
+
+### 4.5.1 Description and Priority
+This feature lets the housing management see how the maintenance work is going. They can check how many requests came in, how many are finished, how many are still open, how long repairs usually take, and how much work each caretaker or contractor has done. It helps management notice problems that keep repeating in the same building and decide where more help is needed. This feature has medium priority, because the maintenance process can work without it, but management needs it to make good decisions.
+
+### 4.5.2 Stimulus/Response Sequences
+
+- Management opens the reports page.
+
+- Management chooses the time period (weekly, monthly, or a custom date range) and can filter by building if they want.
+
+- The system checks the options chosen.
+
+- The system collects the maintenance data and creates the report.
+
+- The system displays the report with tables and summary numbers.
+
+- If there is no data for that period, the system shows a "no data found" message.
+
+- If the export fails, the system tells the user and keeps the report on the screen.
+
+### 4.4.3 Functional Requirements
+
+REQ-13: The system should let management create a report by choosing the report type, the time period, and optional filters like building or status. (FR)
+
+REQ-14: Each report should show how many requests were received, completed, and still open, the average repair time, and how many requests each caretaker or external contractor handled. (FR)
+
+REQ-15: The system should let management export the report as a PDF or Excel file. (FR)
+
 
 # 5. Other Nonfunctional Requirements
 
