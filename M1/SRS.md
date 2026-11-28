@@ -110,8 +110,12 @@ According to FixMyRoom there is many user classes as Residents : they report pro
 FixMyRoom is a web based system  could work on laptops, smartphones or computers its operating system is windows, macOS, Android or iOS its a web browser work on chrome and safari.
 
 ## 2.5 Design and Implementation Constraints
+FixMyRoom has three constraints:
+- Working Conditions: Caretakers need to access the system while working in different locations, such as basements and plant rooms.
 
-> <Describe any items or issues that will limit the options available to the developers. These might include: corporate or regulatory policies; hardware limitations (timing requirements, memory requirements); interfaces to other applications; specific technologies, tools, and databases to be used; parallel operations; language requirements; communications protocols; security considerations; design conventions or programming standards (for example, if the customer’s organization will be responsible for maintaining the delivered software).>
+- Personal Data: Developers must protect residents' personal information, such as email addresses and room details.
+
+- Limited Budget: Developers must make the best use of the available financial resources when developing FixMyRoom.
 
 ## 2.6 User Documentation
 
