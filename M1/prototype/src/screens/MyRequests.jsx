@@ -1,0 +1,203 @@
+import { useEffect, useRef, useState } from 'react';
+import { useStore, requestsForResident, lookupByRef, confirmRepair, residentById, staffById, toast } from '../store.js';
+import { buildingName } from '../config.js';
+import { fmtDateTime, fmtMinutes } from '../util.js';
+import ReqTag from '../components/ReqTag.jsx';
+import BuildingPlan from '../components/BuildingPlan.jsx';
+import { StatusBadge, PriorityBadge } from '../components/StatusBadge.jsx';
+
+// F3 - Tracking request status (R07, R08, R09) + resident side of F4 (R11, R12)
+export default function MyRequests({ userId }) {
+  const { data } = useStore();
+  const resident = residentById(userId);
+  const mine = requestsForResident(userId); // R09: only own requests are ever loaded
+  const [selId, setSelId] = useState(null);
+  const [lookup, setLookup] = useState('');
+  const [lookupMsg, setLookupMsg] = useState(null);
+  const seen = useRef({}); // id -> statusChangedAt already displayed
+  const [latency, setLatency] = useState({}); // id -> ms between change and display (R08)
+
+  useEffect(() => {
+    // R08: measure how long it took until a status change was displayed to this resident.
+    const next = {};
+    mine.forEach((r) => {
+      const prev = seen.current[r.id];
+      if (prev !== undefined && prev !== r.statusChangedAt) {
+        next[r.id] = Date.now() - r.statusChangedAt;
+        toast(`${r.ref} is now: ${r.status}`, 'info');
+      }
+      seen.current[r.id] = r.statusChangedAt;
+    });
+    if (Object.keys(next).length) setLatency((l) => ({ ...l, ...next }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data]);
+
+  useEffect(() => {
+    seen.current = {};
+    setSelId(null);
+    setLatency({});
+    setLookupMsg(null);
+  }, [userId]);
+
+  const selected = mine.find((r) => r.id === selId) ?? null;
+  const open = mine.filter((r) => r.status !== 'Closed');
+
+  function doLookup(e) {
+    e.preventDefault();
+    const res = lookupByRef(lookup, userId);
+    if (res.error) {
+      setLookupMsg({ type: 'error', text: res.error });
+      toast(res.error, 'error');
+    } else {
+      setLookupMsg(null);
+      setSelId(res.request.id);
+    }
+  }
+
+  return (
+    <div className="stack">
+      <div className="two">
+        <BuildingPlan buildingId={resident.buildingId} requests={mine} residentRoom={resident.room} residentBuildingId={resident.buildingId} mode="track" litIds={Object.keys(latency)} onOpen={setSelId} />
+
+        <section className="sheet stack-s">
+          <h2>
+            My requests <ReqTag ids={['R07', 'R09']} />
+          </h2>
+          <p className="intro">
+            {resident.name}, you see only your own requests. {open.length} open, {mine.length - open.length} fixed.
+          </p>
+          {mine.length === 0 && <p>You have no requests yet. Choose "Report a problem" when something is broken.</p>}
+          <ul className="requests">
+            {mine.map((r) => (
+              <li key={r.id}>
+                <button className={`request ${r.id === selId ? 'active' : ''}`} onClick={() => setSelId(r.id)} aria-pressed={r.id === selId}>
+                  <span className="between">
+                    <span className="ref">{r.ref}</span>
+                    <StatusBadge status={r.status} />
+                  </span>
+                  <span className="small">
+                    <strong>{r.location}</strong>, {r.category.toLowerCase()}
+                  </span>
+                  <span className="small muted">{r.description}</span>
+                  {latency[r.id] != null && (
+                    <span className="live">
+                      Update shown {(latency[r.id] / 1000).toFixed(2)} s after the change <ReqTag ids="R08" />
+                    </span>
+                  )}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <form onSubmit={doLookup} className="stack-s">
+            <label>
+              Find a request by reference number <ReqTag ids="R09" />
+              <span className="hint">Example: FMR-2026-1003. You can only open your own requests.</span>
+              <span className="row" style={{ flexWrap: 'nowrap', gap: 8 }}>
+                <input value={lookup} onChange={(e) => setLookup(e.target.value)} placeholder="FMR-2026-1003" />
+                <button type="submit" className="secondary" style={{ marginTop: 4 }}>
+                  Open
+                </button>
+              </span>
+            </label>
+            {lookupMsg && (
+              <p className="notice bad small" role="alert">
+                {lookupMsg.text}
+              </p>
+            )}
+          </form>
+        </section>
+      </div>
+
+      <section className="sheet">
+        {!selected ? <p className="muted">Choose a request in the list or on the plan to see what is happening.</p> : <Detail r={selected} latency={latency[selected.id]} />}
+      </section>
+    </div>
+  );
+}
+
+function Detail({ r, latency }) {
+  const assignee = r.assigneeId ? staffById(r.assigneeId) : null;
+  return (
+    <div className="stack-s">
+      <div className="between">
+        <h2>
+          <span className="ref big">{r.ref}</span>
+        </h2>
+        <StatusBadge status={r.status} />
+      </div>
+      {latency != null && (
+        <p className="live">
+          This change was shown {(latency / 1000).toFixed(2)} s after it happened (limit: 10 s) <ReqTag ids="R08" />
+        </p>
+      )}
+      <dl className="facts">
+        <dt>Place</dt>
+        <dd>
+          {r.location}, {buildingName(r.buildingId)}
+        </dd>
+        <dt>Type</dt>
+        <dd>{r.category}</dd>
+        <dt>Problem</dt>
+        <dd>{r.description}</dd>
+        <dt>Priority</dt>
+        <dd>
+          <PriorityBadge priority={r.priority} />
+        </dd>
+        <dt>Who is on it</dt>
+        <dd>{assignee ? assignee.name : 'Nobody yet'}</dd>
+        <dt>Visit</dt>
+        <dd>{r.scheduledAt ? fmtDateTime(r.scheduledAt) : 'Not planned yet'}</dd>
+      </dl>
+      {r.photo && <img className="thumb" src={r.photo} alt="Your photo" />}
+
+      {r.repair && (
+        <div className="notice ok">
+          <strong>Repair record</strong>
+          <p>{r.repair.what}</p>
+          <p className="small muted">
+            Done by {r.repair.byName}. Time taken: {fmtMinutes(r.repair.minutes)}.
+          </p>
+        </div>
+      )}
+
+      {r.status === 'Awaiting confirmation' && (
+        <div className="notice act">
+          <strong>
+            Is the problem fixed? <ReqTag ids={['R11', 'R12']} />
+          </strong>
+          <p>Please look at the repair and tell us.</p>
+          <div className="row">
+            <button className="act" onClick={() => confirmRepair(r.id, true)}>
+              Mark as fixed
+            </button>
+            <button className="secondary" onClick={() => confirmRepair(r.id, false)}>
+              Not fixed
+            </button>
+          </div>
+        </div>
+      )}
+      {r.status === 'Closed' && (
+        <p className="notice ok">
+          You marked this as fixed. The request is closed. <ReqTag ids="R12" />
+        </p>
+      )}
+      {r.status === 'Reopened' && (
+        <p className="notice bad">
+          You marked this as not fixed. The request stays open and we will come back. <ReqTag ids="R12" />
+        </p>
+      )}
+
+      <h3>What happened so far</h3>
+      <ol className="timeline">
+        {[...r.history].reverse().map((h, i) => (
+          <li key={i}>
+            <div className="small muted">{fmtDateTime(h.at)}</div>
+            <div>
+              <StatusBadge status={h.status} /> {h.text}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
