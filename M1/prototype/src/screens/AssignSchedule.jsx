@@ -251,7 +251,7 @@ export default function AssignSchedule() {
           const keys = list.filter((r) => (r.assigneeId ?? '') === g.id);
           const isOver = over === g.id || carryHook === g.id;
           return (
-            <section key={g.id || 'none'} className={`hook ${isOver ? 'over' : ''}`} data-hook={g.id} aria-label={`Hook: ${g.name}`}>
+            <section key={g.id || 'none'} className={`hook ${isOver ? 'over' : ''}`} data-hook={g.id} data-coach={g.needs ? 'needs-hook' : undefined} aria-label={`Hook: ${g.name}`}>
               <div className={`hook-head ${g.needs ? 'needs' : ''}`}>
                 <span className="peg" aria-hidden="true" />
                 <div>

@@ -7,5 +7,6 @@ import App from './App.jsx';
 import './styles.css';
 import './motion.css';
 import './theme.css';
+import './demo.css';
 
 createRoot(document.getElementById('root')).render(<App />);

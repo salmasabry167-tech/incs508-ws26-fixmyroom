@@ -125,7 +125,7 @@ export default function ReportProblem({ userId }) {
 
   return (
     <div className="two">
-      <section className="sheet stack-s">
+      <section className="sheet stack-s" data-coach="report-form">
         <h2>
           Report a problem <ReqTag ids={['R01', 'R02']} />
         </h2>

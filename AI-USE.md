@@ -104,3 +104,13 @@ Fields marked `____` must be completed by the team after testing.
 - **Purpose:** Full token system with a light theme and a high-contrast dark "basement mode" (18px base text, 56px touch targets, night view of the building). A "Show requirements" switch hides or shows the R01-R15 plates. Category icons in lists and details, display headlines on the home screens, illustrated empty and error states.
 - **Output produced:** `src/theme.css`, `src/components/HeaderTools.jsx`, changes in `App.jsx`, `MyRequests.jsx`, `TaskList.jsx`, `ReportProblem.jsx`, `Reports.jsx`, `main.jsx`.
 - **How verified / tested / modified:** The AI computed WCAG contrast for every text pair in both themes. All pass AA: the lowest is 4.9:1 in light and 6.8:1 in basement mode. Screenshots at 1440 px and 390 px, including basement mode, led to fixes: area labels invisible on dark glass, a heavy white roof, header switches wrapping on phones. The R01-R15 click-through and drag tests passed again with no console errors. Manual check by a team member: ____
+
+
+## Entry 12 - Redesign phase 4: guided demo and first-load moment
+
+- **Date:** 2026-11-29
+- **Tool:** Claude Code
+- **Team member:** TEAM MEMBER: ____
+- **Purpose:** "Guided demo" button: a 10-step walkthrough of F1-F5 in the real app. Each step switches role and screen, puts a spotlight on the relevant part and names the requirements (R01-R15) it shows. "Reset demo data" is reachable from the walkthrough and from Demo tools. A one-time first-load moment (building draws itself, about 1.3 s, skippable, off for reduced motion). No sound.
+- **Output produced:** `src/components/DemoCoach.jsx`, `src/components/Intro.jsx`, `src/demo.css`, coach targets in `ReportProblem.jsx`, `MyRequests.jsx`, `TaskList.jsx`, `AssignSchedule.jsx`, `App.jsx`.
+- **How verified / tested / modified:** The headless-Chrome checks passed: all 10 steps open the right screen with the spotlight on and together name R01-R15; Escape closes the walkthrough; the intro is gone about 1.4 s after page load and shows once per session. With prefers-reduced-motion there is no intro, no delay and no pulsing. The R01-R15 click-through passed with no console errors. A class-name clash (the overlay used the existing `.intro` class) was found and fixed. Manual check by a team member: ____

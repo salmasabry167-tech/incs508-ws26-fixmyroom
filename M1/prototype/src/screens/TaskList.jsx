@@ -77,7 +77,7 @@ export default function TaskList({ userId }) {
           <Empty kind="hook" title="No keys on your ring" text="Nothing is assigned to you right now. New jobs appear here when the head caretaker hangs a key on your hook." />
         </div>
       )}
-      <div className="stack" ref={listRef}>
+      <div className="stack" ref={listRef} data-coach="tasks">
       {tasks.map((r) => (
         <article key={r.id} data-flip={r.id} className={`task p-${r.priority ? r.priority.toLowerCase() : 'none'}`}>
           <div className="between">

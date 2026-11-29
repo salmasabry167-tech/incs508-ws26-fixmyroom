@@ -108,7 +108,7 @@ export default function MyRequests({ userId }) {
               </li>
             ))}
           </ul>
-          <form onSubmit={doLookup} className="stack-s">
+          <form onSubmit={doLookup} className="stack-s" data-coach="lookup">
             <label>
               Find a request by reference number <ReqTag ids="R09" />
               <span className="hint">Example: FMR-2026-1003. You can only open your own requests.</span>
