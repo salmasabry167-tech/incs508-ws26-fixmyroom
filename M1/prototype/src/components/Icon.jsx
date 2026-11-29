@@ -76,7 +76,7 @@ const P = {
       <path d="M6 10h6M6 14h9" />
     </>
   ),
-  play: <path d="M7 4.5v15l12-7.5z" />,
+  play: <path d="M7 4.5v15l12-7.5z" fill="currentColor" />,
   reset: (
     <>
       <path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5" />

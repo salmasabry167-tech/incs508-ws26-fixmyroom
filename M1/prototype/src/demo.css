@@ -46,3 +46,8 @@
   .spotlight, .coach-progress span { transition: none; }
   .coach { animation: none; }
 }
+@media (max-width: 600px) {
+  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+  .tools .switch { width: 100%; justify-content: space-between; }
+  .tools .demo-btn { grid-column: 1 / -1; justify-content: center; }
+}

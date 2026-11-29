@@ -114,3 +114,13 @@ Fields marked `____` must be completed by the team after testing.
 - **Purpose:** "Guided demo" button: a 10-step walkthrough of F1-F5 in the real app. Each step switches role and screen, puts a spotlight on the relevant part and names the requirements (R01-R15) it shows. "Reset demo data" is reachable from the walkthrough and from Demo tools. A one-time first-load moment (building draws itself, about 1.3 s, skippable, off for reduced motion). No sound.
 - **Output produced:** `src/components/DemoCoach.jsx`, `src/components/Intro.jsx`, `src/demo.css`, coach targets in `ReportProblem.jsx`, `MyRequests.jsx`, `TaskList.jsx`, `AssignSchedule.jsx`, `App.jsx`.
 - **How verified / tested / modified:** The headless-Chrome checks passed: all 10 steps open the right screen with the spotlight on and together name R01-R15; Escape closes the walkthrough; the intro is gone about 1.4 s after page load and shows once per session. With prefers-reduced-motion there is no intro, no delay and no pulsing. The R01-R15 click-through passed with no console errors. A class-name clash (the overlay used the existing `.intro` class) was found and fixed. Manual check by a team member: ____
+
+
+## Entry 13 - Redesign final pass: quality check, docs, final cut
+
+- **Date:** 2026-11-29
+- **Tool:** Claude Code
+- **Team member:** TEAM MEMBER: ____
+- **Purpose:** Final screenshot review at 1440, 390 and 360 px in both themes, the "Chanel check" (removed the key ring drawn above each key tag), a fix for the phone header, and final documentation.
+- **Output produced:** `M1/prototype/DESIGN.md` (final tokens, contrast table, what was cut and why, review log), `M1/prototype/README.md` (run instructions, guided-demo script, R01-R15 table), small changes in `AssignSchedule.jsx`, `styles.css`, `demo.css`, `Icon.jsx`.
+- **How verified / tested / modified:** The AI reran every headless-Chrome check (R01-R15 click-through, drag and keyboard move, two-tab R08, guided demo, first-load moment, reduced motion) with no failures and no console errors or warnings. It checked that no page scrolls sideways at 360 px, and that a fresh clone installs and builds. Manual check by a team member: ____

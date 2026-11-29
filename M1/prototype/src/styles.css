@@ -300,7 +300,6 @@ button.link { min-height: 0; padding: 0; color: var(--action); background: none;
 .peg { flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); box-shadow: inset 0 0 0 4px var(--muted); }
 
 .key { position: relative; padding: var(--s6) var(--s3) var(--s3) var(--s4); background: var(--surface); border: var(--bw) solid var(--ink); border-left-width: 10px; border-radius: var(--r-tag) var(--r-tag) var(--r-ctl) var(--r-ctl); transform-origin: 50% 0; }
-.key-ring { position: absolute; top: -14px; left: 50%; width: 26px; height: 26px; margin-left: -13px; border: 4px solid var(--muted); border-radius: 50%; }
 .key::before { content: ''; position: absolute; top: 6px; left: 50%; width: 14px; height: 14px; margin-left: -7px; background: var(--bg-2); border: 3px solid var(--ink); border-radius: 50%; }
 .key.p-urgent { border-left-color: var(--danger); }
 .key.p-high { border-left-color: var(--attention); }

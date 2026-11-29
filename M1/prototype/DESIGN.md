@@ -124,4 +124,39 @@ Key board (1440)
 
 - **The grid floor plan from the first pass.** It read as a spreadsheet of boxes. The SVG facade replaces it.
 - **Per-card hover lift.** It is decoration, and it suggests everything can be dragged. Only key tags lift, because only they can be moved.
-- **The final cut (the Chanel check)** is recorded at the end of this file after the screenshot review.
+- **The key ring drawn above each key tag (the Chanel check).** Each tag had both a ring and a punched hole. They did the same job and, next to the round peg on the hook, made three circles in a row. The hole stays, because it says "this hangs on a hook"; the ring is gone.
+- **Daily spikes in the trend chart.** With few requests a day the line looked like noise; it now shows the running total, which reads as the log filling up.
+- **An email log that stays open.** It covered the building, which is the signature element. It now opens when an email is sent and folds away after 6 seconds unless you are reading it.
+
+## Final review (screenshots at 1440, 390 and 360 px, both themes)
+
+What was checked and fixed during the four phases:
+
+- Phase 1: status badge overlapping the reference plate in the request list; pipes hidden behind the plant-room window; tabs wrapping on phones.
+- Phase 2: the R08 live-update note never appeared (a reset ran right after mount; this was a bug from the first version). Three sample residents lived in rooms that do not exist on the facade. Chart tick labels repeated at small values.
+- Phase 3: area labels invisible on dark glass in basement mode; roof rendered as a heavy white slab at night; header switches wrapping on phones.
+- Phase 4: the first-load overlay reused the class name of the grey intro text; step 4 of the guided demo framed the whole key board instead of the "Needs a person" hook; the phone header overlapped once the demo button was added.
+
+### Contrast (WCAG 2.x, computed)
+
+| Pair | Light | Basement |
+|---|---|---|
+| ink on page | 11.9 | 16.8 |
+| ink on surface | 15.5 | 14.7 |
+| muted on surface | 6.4 | 9.1 |
+| muted on page | 4.9 | 10.4 |
+| action (links) on surface | 8.3 | 8.7 |
+| text on primary button | 8.3 | 10.0 |
+| action on action tint (status badge) | 7.2 | 7.2 |
+| ink on attention tint | 14.0 | 11.6 |
+| dark text on signal yellow | 10.5 | 11.4 |
+| danger on surface (errors) | 6.9 | 7.1 |
+| danger on danger tint | 5.7 | 6.8 |
+
+### Accessibility notes
+
+- Every window on the facade is a keyboard-focusable button with a spoken label (floor, room, "your room", status in words).
+- Keys on the key board can be moved with the keyboard (Space, arrows, Enter, Escape); a live region announces each step. The "Assign to" select remains as a second way.
+- Status changes on the resident screen are announced through an `aria-live` region and a toast.
+- Status always has a word and a shape (icon, dashed or solid border); colour is never the only signal.
+- Touch targets are at least 44px (56px in basement mode).

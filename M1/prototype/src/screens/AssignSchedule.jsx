@@ -26,7 +26,6 @@ function KeyTag({ r, carrying, onHandlePointerDown, onHandleKeyDown }) {
   const swing = r.priority === 'Urgent' && !r.assigneeId;
   return (
     <article className={`key p-${p} ${swing ? 'swing' : ''} ${carrying ? 'carried' : ''}`} data-flip={r.id} data-key-id={r.id}>
-      <div className="key-ring" aria-hidden="true" />
       <button
         type="button"
         className="key-handle"
