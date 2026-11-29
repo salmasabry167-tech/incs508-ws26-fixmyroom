@@ -74,3 +74,12 @@ Fields marked `____` must be completed by the team after testing.
 - **Purpose:** Restyle the prototype without changing behavior: new CSS, bundled fonts (Archivo, Atkinson Hyperlegible via npm), building elevation component, key-board layout for the head caretaker, building-log layout for reports, requirement tags as plates, rewritten interface text and error messages.
 - **Output produced:** `src/styles.css`, `src/main.jsx`, `src/components/BuildingPlan.jsx`, `StatusBadge.jsx`, `ReqTag.jsx`, `EmailLog.jsx`, all files in `src/screens/`, `src/App.jsx`, text changes in `src/store.js`, `index.html`, `package.json` (two font packages).
 - **How verified / tested / modified:** The AI built the app, took screenshots of every role at 1280 px and 360 px width with headless Chrome, fixed the problems it found (card controls overflowing, list text running together, form spacing, toast covering the header), and ran a scripted click-through of F1-F5 (validation, duplicate warning, email failure, assign, schedule, repair, fixed / not fixed, access refused, report, empty report, export failure): all passed. The scripted PDF and Excel downloads were not opened. Manual check by a team member: ____
+
+## Entry 9 - Redesign phase 1: signature building facade and key board
+
+- **Date:** 2026-11-29
+- **Tool:** Claude Code
+- **Team member:** TEAM MEMBER: ____
+- **Purpose:** Make the building the hero: SVG facade with window states for the resident, hover/tap panels, and a drag-and-drop key board for the head caretaker with a keyboard alternative. Updated design plan.
+- **Output produced:** `M1/prototype/DESIGN.md` (rewritten), `src/components/BuildingFacade.jsx` (replaces `BuildingPlan.jsx`), `src/components/Icon.jsx`, `src/components/Empty.jsx`, `src/motion.js`, `src/screens/AssignSchedule.jsx`, `src/screens/MyRequests.jsx`, `src/styles.css`.
+- **How verified / tested / modified:** The AI took screenshots at 1440 px and 390 px and fixed the problems it saw (a status badge overlapping the reference plate, pipes hidden behind the plant room, tabs wrapping on phones). A headless-Chrome script passed for: mouse drag onto a hook assigns the request, keyboard pick-up and Enter assigns it, focus stays on the moved key, an urgent unassigned key swings, the window panel shows only the resident's own requests (R09). Manual check by a team member: ____

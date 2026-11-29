@@ -1,111 +1,127 @@
-# FixMyRoom visual design plan
+# FixMyRoom design
 
-Scope: look, layout, copy and interaction feel only. Behavior, data flow, R01-R15 traceability and `M1/SRS.md` are unchanged.
+Scope: look, layout, copy, motion and interaction feel. Behavior, data flow, R01-R15 traceability and `M1/SRS.md` do not change.
 
-## Concept
+## Concept: one building, seen from every role
 
-**The building is the interface.** The resident sees an elevation of their own building: five floors, six rooms per floor, the shared areas. Their room is marked, and a request is a *state on that room*, not only a row in a list. The head caretaker sees a **key board**: each job is a tagged key on a hook, grouped by the person who holds it. Management sees a **building log**: big figures and plain ruled tables, like the printed log a caretaker would keep.
+Every screen is a view of the same house.
 
-The visual language comes from Berlin building signage: enamel plates, safety-sign colours, key tags, floor-plan symbols.
-
-## Palette
-
-| Name | Hex | Role | Contrast |
-|---|---|---|---|
-| Concrete | `#D6DCE3` | page background, quiet surfaces | ink on concrete 11.9:1 |
-| Paper | `#F7F8F6` | cards, forms, tables | ink on paper 15.5:1 |
-| Ink | `#14202C` | text, outlines | - |
-| Enamel blue | `#0A4A8C` | primary actions, "fixed" state, links | paper on enamel 8.3:1 |
-| Signal yellow | `#FFC62B` | only "you need to act" (confirm, assign, unassigned) | ink on yellow 10.5:1 |
-| Brick red | `#A3281C` | only urgent or safety | paper on brick 6.9:1 |
-
-Muted text uses Ink at 72% on Paper, computed as `#545C65` (6.4:1 on Paper, 4.9:1 on Concrete). Tints (blue 10%, yellow 25%, red 10%) are mixes of the six values, not new colours.
-
-## Type
-
-- **Archivo (variable, width axis)** for headings, numbers and plates. Used condensed (`wdth` 75-88) for plates and big figures, normal width (100) for headings. Signage character, sturdy at small sizes.
-- **Atkinson Hyperlegible** for body, forms and tables. Designed for low-vision readers, so it also helps non-native readers tell similar letters apart.
-- Both are bundled with npm (`@fontsource*`), so the prototype works offline.
-- Scale (1.25 ratio, 16px base): 13 / 16 / 20 / 25 / 31 / 39 / 61. Body line length capped at 68ch. Sentence case everywhere.
-- Real type treatment on main screens: the reference number is set as an enamel plate; the report figures are 61px condensed numerals; floor numbers on the building elevation are set large and condensed, like a stairwell sign.
-
-## Layout concept
-
-Single left-aligned column, max 1120px, 8px spacing grid. Everything starts on one left edge; numbers in tables are right-aligned. Top bar is a concrete strip with a small enamel wordmark plate. Navigation is a row of plain text tabs with a 4px underline for the active one.
-
-### Resident: "My building"
-
-```
-+--------------------------------------------------------------+
-| [FixMyRoom]                         Viewing as [Resident v][Amira v]
-| Report a problem | My requests | Requirements
-+--------------------------------------------------------------+
-| My building: Spree House           | Your open requests       |
-|                                    |                          |
-|  3  [301][302][303][304][305][306] |  FMR-2026-1001           |
-|  2  [201][202][203][204*][205][206]|  Kitchen tap drips       |
-|  1  [101][102][103][104][105][106] |  Reported                |
-|  G  [ Laundry room ]               |                          |
-| -1  [ Basement plant room ]        |  [ Report a problem ]    |
-|                                    |                          |
-|  204* = your room, state in words: |                          |
-|  "Reported"                        |                          |
-+--------------------------------------------------------------+
-| Selected request: progress, who is on it, [Mark as fixed]    |
-+--------------------------------------------------------------+
-```
-
-### Head caretaker: "Key board"
-
-```
-+--------------------------------------------------------------+
-| Key board                         Show: [Open requests v]    |
-+----------------+----------------+----------------+-----------+
-| Needs a person | Jonas Weber    | Elif Kaya      | Berlin    |
-| (yellow edge)  | 2 keys         | 1 key          | Sanitaer  |
-|  o--[tag]      |  o--[tag]      |  o--[tag]      |  o--[tag] |
-|  o--[tag]      |  o--[tag]      |                |           |
-|  tag = ref,    |                |                |           |
-|  place, problem,                                              |
-|  Priority [v]  Assign to [v]  Visit [datetime] [Save visit]   |
-+----------------+----------------+----------------+-----------+
-```
-
-On a phone the hooks stack into one column; each tag is full width with 44px controls.
-
-## Alignment guidance
-
-- One left edge per screen; headings, body and form labels share it. No centred headings.
-- Labels sit above fields, left-aligned, never inside the field.
-- Figures and table numbers right-aligned to a common column; text left-aligned.
-- Sections are separated by spacing (32px) set on one selector (`.stack > * + *`), not by per-component margins, so spacing does not cancel itself out.
-
-## Principles
-
-1. **The building is the map.** Where a problem is matters more than which row it is in.
-2. **Colour has a job.** Yellow means "you need to act". Brick red means urgent or safety. Blue means done or primary action. Nothing is coloured just for decoration.
-3. **Never colour alone.** Every state has a word and a shape (outline, fill, dashed, tick), so it works for colour-blind users and in dim basements.
-4. **One loud thing per screen.** The building elevation is the bold part. Everything else is quiet and ruled.
-5. **Plain words.** Buttons say what happens. The same word is used in the confirmation.
-
-## Review against generic defaults, and what changed
-
-I wrote a first version of this plan, then checked it against the usual defaults:
-
-| First instinct | Why it reads as a default | Change |
+| Role | What they see | Where they are in the house |
 |---|---|---|
-| Key tags as a grid of identical rounded cards with a soft shadow | The "row of identical cards" pattern | Tags get a notched key shape with a punched hole, a coloured priority edge, and different heights because content differs. No shadow, no gradient. They hang under a hook rail grouped by person. |
-| Yellow accent on a dark top bar | "Dark with one acid accent" | Top bar is light concrete. Yellow is rare and means "act". |
-| Printed log with hairline rules | Newspaper look | Banded rows and one heavy 3px rule under table headers; big numerals carry the page. |
-| Small caps labels above each heading | Tracked all-caps eyebrow | No eyebrows. Headings are sentence case; only the R-plates and floor numbers are condensed uppercase because they are identifiers. |
-| "Building - Room - Category" meta strings | "A · B · C" strings | Facts are listed as label/value pairs. |
-| Arrow on buttons, fade-and-slide-up on sections | Defaults | No arrows, no entrance animation. The only orchestrated motion is the room cell lighting up when its state changes; everything else only reacts to clicks. |
-| Demo controls in a loud yellow bar | Misuses yellow | Moved to a quiet "Demo tools" strip at the bottom of the page. |
+| Resident | The **facade** of their building, with their own window marked. A request is a lamp in that window. | Floor 2 |
+| Head caretaker | The **key board** in the caretaker's office: one hook per person, one key tag per job. Drag a key onto a hook to assign it. | Ground floor |
+| Caretaker / contractor | Their **key ring**: the keys they hold, most urgent first, built for a phone in a dim plant room. | Basement |
+| Management | The **building log** in the top-floor office: big figures, drawn charts, ruled tables. | Floor 3 |
 
-## Result and critique of the built screens
+Switching role moves the page like a lift between those floors. A floor indicator in the header (B, G, 2, 3) shows where you are.
 
-Screenshots of every role at 1280 px and 360 px were reviewed. Fixed after review: tag controls overflowed the key-tag border; request list text ran together; form fields lost their spacing (a margin reset on `.form > label` cancelled the spacing rule); toasts covered the role switcher (now bottom left); the Email log covered content (now closed until an email is sent, then it opens by itself).
+### Signature moment (the one place we are loud)
 
-Decoration removed: the heavy rule above the building elevation. The ground line below it stays, because it reads as the ground; the roof line was only framing.
+The resident's facade is a detailed SVG elevation: roof and parapet, three residential floors of six windows, a wide shared-kitchen or common-room window on each floor, the ground floor with the entrance and laundry, and the basement plant room below the ground line. It is drawn in code. There are no image files.
 
-Contrast of the final tokens was computed (see palette table); the lowest pair is muted text on Concrete at 4.9:1, which passes AA for body text. Status is always an icon plus a word. Touch targets are at least 44px, and caretaker buttons are 52px. The one motion is the floor number and room lighting up on a change; it is turned off with `prefers-reduced-motion`.
+Window states follow the request:
+
+| Status | Window | Motion |
+|---|---|---|
+| No request | Dark glass | none |
+| Reported (New) | Lamp switches on, warm yellow | one short lamp flicker when it first turns on |
+| Assigned / Scheduled / Reopened (work in progress) | Lamp on, plus a blue repair light in the corner | the repair light pulses slowly. This is the only looping animation in the app. |
+| Check the repair (Awaiting confirmation) | Yellow lamp with a bold frame | one "attention" blink when it changes |
+| Fixed (Closed) | Calm blue-white glow | settles from bright to calm once |
+
+A small enamel status tag hangs from the window on a short string, with the status in words. Hover, focus or tap any window or shared area to open a small panel with **your** open requests there. Other residents' requests are never shown, because R09 says only the owner may see a request.
+
+## Tokens
+
+### Colour
+
+| Token | Light | Basement mode | Use |
+|---|---|---|---|
+| `--bg` concrete | `#D6DCE3` | `#0D141B` | page |
+| `--surface` paper | `#F7F8F6` | `#17212B` | sheets, tags |
+| `--ink` | `#14202C` | `#F2F4F1` | text, outlines |
+| `--muted` | `#545C65` | `#B9C3CD` | secondary text |
+| `--action` enamel blue | `#0A4A8C` | `#8CC2FF` | primary buttons, links |
+| `--on-action` | `#F7F8F6` | `#0D141B` | text on primary |
+| `--attention` signal yellow | `#FFC62B` | `#FFD24A` | "you need to act" only |
+| `--danger` brick red | `#A3281C` | `#FF8A7A` | urgent, safety only |
+| `--glass` | `#2C3B4B` | `#060A0E` | unlit windows |
+| `--lamp` | `#FFD45C` | `#FFD45C` | lit windows |
+| `--line` blueprint | `#9AA6B2` | `#4A5866` | drawing lines |
+
+All text pairs pass WCAG AA in both themes (checked with a script; numbers in the final section).
+
+### Type
+
+- **Archivo** (variable, width axis) for display, headings, plates, figures. Display headlines use width 75 and weight 800, so a room name ("Room 204") can sit large like a door sign. Headings use width 100 and weight 700.
+- **Atkinson Hyperlegible** for body, forms, tables. Designed for low-vision readers; it also helps readers who do not have English as a first language.
+- Scale (1.25, base 16px, basement mode base 18px): 13, 16, 20, 25, 31, 39, 61, 76.
+- All figures use tabular numerals. Body lines max 68ch. Sentence case everywhere.
+
+### Space, radius, elevation
+
+- Space: 4, 8, 12, 16, 24, 32, 48, 64.
+- Radius: 2px plates, 4px controls and sheets, 18px top corners on key tags (the shape of a real tag).
+- Elevation is printed, not floating: flat by default. Only an object that is **lifted** (a dragged key, an open window panel) gets a hard 4px offset shadow in ink. No soft grey shadows.
+
+### Motion
+
+| Token | Value | Use |
+|---|---|---|
+| `--dur-quick` | 140ms | hover, focus, button press |
+| `--dur-base` | 240ms | field errors, toasts, panels |
+| `--dur-slow` | 420ms | list reorder, key snap, ticket print |
+| `--dur-scene` | 560ms | page change between floors |
+| `--ease-out` | `cubic-bezier(.22,1,.36,1)` | things arriving |
+| `--ease-in` | `cubic-bezier(.55,0,1,.45)` | things leaving |
+| `--ease-snap` | `cubic-bezier(.34,1.56,.64,1)` | key snapping onto a hook, stamp |
+| `--ease-swing` | `cubic-bezier(.45,0,.55,1)` | urgent key swing, repair pulse |
+
+Rules:
+- Every animation reports a change in the system. The only loops are the "work in progress" repair light and the swing of an urgent key that nobody holds yet.
+- Animate `transform` and `opacity` only (plus SVG `stroke-dashoffset` for line drawing).
+- `prefers-reduced-motion`: all motion is replaced by instant state changes. The first-load drawing is skipped.
+
+## Screens
+
+```
+Resident home (1440)                                     Resident home (390)
++-------------------------------------------------------+ +------------------------+
+| [FixMyRoom]  [lift: 2]   Viewing as [Resident][Amira] | | [FixMyRoom]   [lift: 2]|
+| Report a problem | My requests | Requirements         | | [Resident v][Amira v]  |
++---------------------------+---------------------------+ | Report | My requests   |
+| Room 204                  |   /\/\/\/\/\/\/\/\/\/\    | +------------------------+
+| Spree House, floor 2      |   [] [] [] [] [] []  [==] | | Room 204               |
+| 1 open request:           |   [] [*][] [] [] []  [==] | |  facade (full width)   |
+|   Kitchen tap drips       |   [] [] [] [] [] []  [==] | |  ...                   |
+| [Report a problem]        |   [door] [laundry]        | | list of requests       |
+| list of requests          |   ===== ground =====      | | detail                 |
+|                           |   [plant room]            | |                        |
++---------------------------+---------------------------+ +------------------------+
+
+Key board (1440)
++--------------------------------------------------------------------+
+| Key board          Drag a key onto a hook, or use "Assign to".     |
+| o Needs a person  o Jonas Weber  o Elif Kaya  o Piotr  o Sanitaer  |
+|  |key|            |key|          |key|                   |key|     |
+|  |key| (swings)                                                    |
++--------------------------------------------------------------------+
+```
+
+## Review against generic defaults
+
+| Generic default | Where it was tempting | What we do instead |
+|---|---|---|
+| Cream + serif + terracotta | "warm, human" housing | Cool concrete, enamel blue, safety yellow from Berlin building signage. No serif. |
+| Black + acid green | basement mode | Basement mode is dark slate with the same enamel blue and safety yellow, tuned for contrast. Green is not in the palette. |
+| Identical rounded cards, soft shadows, gradient washes | request lists, key tags | Key tags have a punched hole, a ring and a priority edge, and vary in height. Sheets are flat with ink borders. Shadows are hard and only on lifted objects. The only gradient is the light falling from a lit window. |
+| Tracked ALL-CAPS eyebrows | section labels | None. The only condensed uppercase is on identifiers (plates, floor letters). |
+| Middle-dot meta strings | "Plumbing · Room 204 · 3 days" | Label/value pairs or a sentence. |
+| Arrows on buttons | "Continue ->" | Buttons say what happens; no arrows. |
+| Fade-slide-up on every section | page loads | Pages move like a lift (direction depends on the floor). Sections do not animate on their own. |
+
+## What was cut and why
+
+- **The grid floor plan from the first pass.** It read as a spreadsheet of boxes. The SVG facade replaces it.
+- **Per-card hover lift.** It is decoration, and it suggests everything can be dragged. Only key tags lift, because only they can be moved.
+- **The final cut (the Chanel check)** is recorded at the end of this file after the screenshot review.

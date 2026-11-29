@@ -3,8 +3,10 @@ import { useStore, requestsForResident, lookupByRef, confirmRepair, residentById
 import { buildingName } from '../config.js';
 import { fmtDateTime, fmtMinutes } from '../util.js';
 import ReqTag from '../components/ReqTag.jsx';
-import BuildingPlan from '../components/BuildingPlan.jsx';
+import BuildingFacade from '../components/BuildingFacade.jsx';
 import { StatusBadge, PriorityBadge } from '../components/StatusBadge.jsx';
+
+const residentRoomFloor = (room) => `floor ${String(room).replace(/\D/g, '').charAt(0)}`;
 
 // F3 - Tracking request status (R07, R08, R09) + resident side of F4 (R11, R12)
 export default function MyRequests({ userId }) {
@@ -56,10 +58,20 @@ export default function MyRequests({ userId }) {
 
   return (
     <div className="stack">
-      <div className="two">
-        <BuildingPlan buildingId={resident.buildingId} requests={mine} residentRoom={resident.room} residentBuildingId={resident.buildingId} mode="track" litIds={Object.keys(latency)} onOpen={setSelId} />
+      <div className="home">
+        <header className="hero" data-coach="home-hero">
+          <h1 className="display">{resident.room}</h1>
+          <p className="hero-sub">
+            {buildingName(resident.buildingId)}, {residentRoomFloor(resident.room)}
+          </p>
+          <p className="hero-line">
+            {open.length === 0 ? 'Nothing is broken that we know of.' : open.length === 1 ? 'You have 1 open request.' : `You have ${open.length} open requests.`}
+          </p>
+        </header>
 
-        <section className="sheet stack-s">
+        <BuildingFacade coach="facade" buildingId={resident.buildingId} requests={mine} residentRoom={resident.room} residentBuildingId={resident.buildingId} mode="track" litIds={Object.keys(latency)} onOpen={setSelId} />
+
+        <section className="sheet stack-s home-list" data-coach="my-requests">
           <h2>
             My requests <ReqTag ids={['R07', 'R09']} />
           </h2>

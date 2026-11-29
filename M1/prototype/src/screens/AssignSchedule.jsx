@@ -1,8 +1,11 @@
-import { useState } from 'react';
-import { useStore, assignees, staffById, residentById, setPriority, assignRequest, scheduleRequest } from '../store.js';
+import { useEffect, useRef, useState } from 'react';
+import { useStore, assignees, residentById, setPriority, assignRequest, scheduleRequest } from '../store.js';
 import { PRIORITIES, STATUSES, buildingName } from '../config.js';
 import { fmtDateTime } from '../util.js';
+import { useFlip } from '../motion.js';
 import ReqTag from '../components/ReqTag.jsx';
+import Icon, { categoryIcon } from '../components/Icon.jsx';
+import Empty from '../components/Empty.jsx';
 import { StatusBadge } from '../components/StatusBadge.jsx';
 
 const PRIO_ORDER = { Urgent: 0, High: 1, Normal: 2, Low: 3 };
@@ -14,24 +17,42 @@ function toLocalInput(t) {
   return d.toISOString().slice(0, 16);
 }
 
-// One job = one tagged key (R04 assign, R05 schedule, R06 prioritize)
-function KeyTag({ r }) {
+// One job = one key tag (R04 assign, R05 schedule, R06 prioritize)
+function KeyTag({ r, carrying, onHandlePointerDown, onHandleKeyDown }) {
   const [when, setWhen] = useState(toLocalInput(r.scheduledAt));
   const res = residentById(r.residentId);
   const all = assignees();
   const p = r.priority ? r.priority.toLowerCase() : 'none';
+  const swing = r.priority === 'Urgent' && !r.assigneeId;
   return (
-    <article className={`key p-${p}`}>
-      <div className="between">
+    <article className={`key p-${p} ${swing ? 'swing' : ''} ${carrying ? 'carried' : ''}`} data-flip={r.id} data-key-id={r.id}>
+      <div className="key-ring" aria-hidden="true" />
+      <button
+        type="button"
+        className="key-handle"
+        aria-label={`Move key ${r.ref}. Press Space to pick it up, arrow keys to choose a hook, Enter to hang it.`}
+        aria-pressed={carrying || undefined}
+        onPointerDown={(e) => onHandlePointerDown(e, r)}
+        onKeyDown={(e) => onHandleKeyDown(e, r)}
+      >
         <span className="ref">{r.ref}</span>
+        <span className="grip" aria-hidden="true">
+          <Icon name="grip" size={18} />
+        </span>
+      </button>
+      <div className="between">
+        <span className="key-cat">
+          <Icon name={categoryIcon(r.category)} size={18} /> {r.category}
+        </span>
         <StatusBadge status={r.status} />
       </div>
+      {swing && <p className="urgent-line">Urgent and nobody holds this key yet.</p>}
       <h4>
         {r.location}, {buildingName(r.buildingId)}
       </h4>
       <p>{r.description}</p>
       <p className="small muted">
-        {r.category}, reported by {res?.name} on {fmtDateTime(r.createdAt)}
+        Reported by {res?.name} on {fmtDateTime(r.createdAt)}
       </p>
       <div className="key-controls">
         <label>
@@ -82,51 +103,168 @@ function KeyTag({ r }) {
   );
 }
 
-// F2 - Assigning and scheduling work, shown as a caretaker's key board
+// F2 - Assigning and scheduling work: the caretaker's key board.
 export default function AssignSchedule() {
   const { data } = useStore();
   const [status, setStatus] = useState('open');
+  const [carry, setCarry] = useState(null); // keyboard move: { id, idx }
+  const [over, setOver] = useState(null); // hook id under a dragged key
+  const [say, setSay] = useState('');
+  const boardRef = useRef(null);
+  const flip = useFlip(boardRef, [data, status]);
+  const refocus = useRef(null);
+  // keep keyboard focus on a key after it moved to another hook (the tag re-mounts)
+  useEffect(() => {
+    if (!refocus.current) return;
+    document.querySelector(`[data-key-id="${refocus.current}"] .key-handle`)?.focus();
+    refocus.current = null;
+  });
+
   const list = data.requests
     .filter((r) => (status === 'open' ? r.status !== 'Closed' : status === 'all' ? true : r.status === status))
     .sort((a, b) => (PRIO_ORDER[a.priority] ?? 9) - (PRIO_ORDER[b.priority] ?? 9) || b.createdAt - a.createdAt);
 
-  const groups = [{ id: '', name: 'Needs a person', needs: true }, ...assignees().map((a) => ({ id: a.id, name: a.name, kind: a.type === 'contractor' ? 'External contractor' : 'Caretaker' }))];
+  const hooks = [{ id: '', name: 'Needs a person', needs: true }, ...assignees().map((a) => ({ id: a.id, name: a.name, kind: a.type === 'contractor' ? 'External contractor' : 'Caretaker' }))];
+  const hookName = (id) => hooks.find((h) => h.id === id)?.name;
+
+  function hang(r, hookId, fromRect, rotate = 0) {
+    if ((r.assigneeId ?? '') === hookId) return false;
+    if (fromRect) flip.setFrom(r.id, fromRect, 'snap', rotate);
+    assignRequest(r.id, hookId);
+    setSay(hookId ? `${r.ref} now hangs on the hook of ${hookName(hookId)}.` : `${r.ref} is back on "Needs a person".`);
+    return true;
+  }
+
+  // ----- pointer drag (mouse, pen, touch)
+  function onHandlePointerDown(e, r) {
+    if (e.button !== 0) return;
+    const handle = e.currentTarget;
+    const el = handle.closest('.key');
+    const sx = e.clientX;
+    const sy = e.clientY;
+    let dragging = false;
+    let target = null;
+    let rot = 0;
+    handle.setPointerCapture(e.pointerId);
+
+    const findHook = (x, y) => {
+      const stack = document.elementsFromPoint(x, y);
+      for (const node of stack) {
+        if (el.contains(node)) continue;
+        const h = node.closest?.('[data-hook]');
+        if (h) return h.dataset.hook;
+      }
+      return null;
+    };
+    const move = (ev) => {
+      const dx = ev.clientX - sx;
+      const dy = ev.clientY - sy;
+      if (!dragging && Math.hypot(dx, dy) < 6) return;
+      if (!dragging) {
+        dragging = true;
+        el.classList.add('lifted');
+      }
+      rot = Math.max(-8, Math.min(8, dx * 0.03));
+      el.style.transform = `translate(${dx}px, ${dy}px) rotate(${rot}deg)`;
+      target = findHook(ev.clientX, ev.clientY);
+      setOver(target);
+    };
+    const up = () => {
+      handle.removeEventListener('pointermove', move);
+      handle.removeEventListener('pointerup', up);
+      handle.removeEventListener('pointercancel', up);
+      setOver(null);
+      if (!dragging) return;
+      const dropRect = el.getBoundingClientRect();
+      el.classList.remove('lifted');
+      el.style.transform = '';
+      if (target === null || !hang(r, target, dropRect, rot)) {
+        // fly back to where it hung
+        const back = el.getBoundingClientRect();
+        el.animate([{ transform: `translate(${dropRect.left - back.left}px, ${dropRect.top - back.top}px) rotate(${rot}deg)` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+      }
+    };
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('pointerup', up);
+    handle.addEventListener('pointercancel', up);
+  }
+
+  // ----- keyboard move (accessible alternative to dragging)
+  function onHandleKeyDown(e, r) {
+    const current = hooks.findIndex((h) => h.id === (r.assigneeId ?? ''));
+    if (!carry || carry.id !== r.id) {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        setCarry({ id: r.id, idx: current });
+        setSay(`Picked up ${r.ref}. Use left and right arrows to choose a hook. Enter hangs it, Escape cancels.`);
+      }
+      return;
+    }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
+      const idx = (carry.idx + step + hooks.length) % hooks.length;
+      setCarry({ id: r.id, idx });
+      setSay(`Over ${hooks[idx].name}.`);
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      const el = e.currentTarget.closest('.key');
+      const target = hooks[carry.idx].id;
+      setCarry(null);
+      refocus.current = r.id;
+      if (!hang(r, target, el.getBoundingClientRect())) setSay(`${r.ref} stays on ${hooks[carry.idx].name}.`);
+    } else if (e.key === 'Escape' || e.key === 'Tab') {
+      setCarry(null);
+      setSay('Move cancelled.');
+    }
+  }
+
+  const carryHook = carry ? hooks[carry.idx]?.id : null;
 
   return (
     <div className="stack">
-      <section className="sheet stack-s">
-        <div className="between">
-          <h2>Key board</h2>
-          <label className="row" style={{ flexWrap: 'nowrap' }}>
-            Show
-            <select value={status} onChange={(e) => setStatus(e.target.value)} style={{ width: 'auto', marginTop: 0 }}>
-              <option value="open">Open requests</option>
-              <option value="all">All requests</option>
-              {STATUSES.map((s) => (
-                <option key={s}>{s}</option>
-              ))}
-            </select>
-          </label>
+      <section className="board-head">
+        <div>
+          <h1 className="display">Key board</h1>
+          <p className="hero-line">
+            {list.filter((r) => !r.assigneeId).length} {list.filter((r) => !r.assigneeId).length === 1 ? 'key needs' : 'keys need'} a person. Drag a key onto a hook, or use "Assign to" on the tag.
+          </p>
         </div>
-        <p className="intro">Each tag is one job. It hangs under the person who holds it. Most urgent first. Changes save at once and the people involved get an email.</p>
+        <label className="inline-label">
+          Show
+          <select value={status} onChange={(e) => setStatus(e.target.value)}>
+            <option value="open">Open requests</option>
+            <option value="all">All requests</option>
+            {STATUSES.map((s) => (
+              <option key={s}>{s}</option>
+            ))}
+          </select>
+        </label>
       </section>
 
-      <div className="board">
-        {groups.map((g) => {
+      <p className="visually-hidden" aria-live="assertive">
+        {say}
+      </p>
+
+      <div className="board" ref={boardRef} data-coach="board">
+        {hooks.map((g) => {
           const keys = list.filter((r) => (r.assigneeId ?? '') === g.id);
+          const isOver = over === g.id || carryHook === g.id;
           return (
-            <section key={g.id || 'none'} className="hook" aria-label={g.name}>
+            <section key={g.id || 'none'} className={`hook ${isOver ? 'over' : ''}`} data-hook={g.id} aria-label={`Hook: ${g.name}`}>
               <div className={`hook-head ${g.needs ? 'needs' : ''}`}>
-                <h3>{g.name}</h3>
-                <p className="small">
-                  {g.kind ? `${g.kind}, ` : ''}
-                  {keys.length} {keys.length === 1 ? 'key' : 'keys'}
-                </p>
+                <span className="peg" aria-hidden="true" />
+                <div>
+                  <h3>{g.name}</h3>
+                  <p className="small">
+                    {g.kind ? `${g.kind}, ` : ''}
+                    {keys.length} {keys.length === 1 ? 'key' : 'keys'}
+                  </p>
+                </div>
               </div>
-              <div className="rail" aria-hidden="true" />
-              {keys.length === 0 && <p className="muted small">{g.needs ? 'Every request has a person.' : 'No keys on this hook.'}</p>}
+              {keys.length === 0 && <Empty kind={g.needs ? 'allheld' : 'hook'} text={g.needs ? 'Every request has a person. New reports appear here.' : 'No keys on this hook. Drag one here to assign it.'} small />}
               {keys.map((r) => (
-                <KeyTag key={r.id + r.statusChangedAt} r={r} />
+                <KeyTag key={r.id + r.statusChangedAt} r={r} carrying={carry?.id === r.id} onHandlePointerDown={onHandlePointerDown} onHandleKeyDown={onHandleKeyDown} />
               ))}
             </section>
           );

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { BUILDINGS, CATEGORIES, floorLabel, locationsFor, buildingName } from '../config.js';
 import { residentById, validateReport, findDuplicates, createRequest, requestsForResident, toast, setSession } from '../store.js';
 import ReqTag from '../components/ReqTag.jsx';
-import BuildingPlan from '../components/BuildingPlan.jsx';
+import BuildingFacade from '../components/BuildingFacade.jsx';
 import { StatusBadge } from '../components/StatusBadge.jsx';
 
 const empty = (res) => ({ email: '', buildingId: res.buildingId, floor: '', location: '', category: '', description: '', photo: null });
@@ -92,7 +92,7 @@ export default function ReportProblem({ userId }) {
             </button>
           </div>
         </section>
-        <BuildingPlan buildingId={request.buildingId} requests={requestsForResident(userId)} residentRoom={resident.room} residentBuildingId={resident.buildingId} mode="track" litIds={[request.id]} onOpen={() => setSession({ view: 'myrequests' })} />
+        <BuildingFacade buildingId={request.buildingId} requests={requestsForResident(userId)} residentRoom={resident.room} residentBuildingId={resident.buildingId} mode="track" litIds={[request.id]} onOpen={() => setSession({ view: 'myrequests' })} />
       </div>
     );
   }
@@ -212,7 +212,7 @@ export default function ReportProblem({ userId }) {
           )}
         </form>
       </section>
-      <BuildingPlan buildingId={form.buildingId || resident.buildingId} requests={mine} residentRoom={resident.room} residentBuildingId={resident.buildingId} mode="pick" picked={form.location ? { floor: form.floor, location: form.location, buildingId: form.buildingId } : null} onPick={pick} />
+      <BuildingFacade buildingId={form.buildingId || resident.buildingId} requests={mine} residentRoom={resident.room} residentBuildingId={resident.buildingId} mode="pick" picked={form.location ? { floor: form.floor, location: form.location, buildingId: form.buildingId } : null} onPick={pick} />
     </div>
   );
 }
