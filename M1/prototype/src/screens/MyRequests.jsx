@@ -3,6 +3,8 @@ import { useStore, requestsForResident, lookupByRef, confirmRepair, residentById
 import { buildingName } from '../config.js';
 import { fmtDateTime, fmtMinutes } from '../util.js';
 import ReqTag from '../components/ReqTag.jsx';
+import { useFlip } from '../motion.js';
+import Empty from '../components/Empty.jsx';
 import BuildingFacade from '../components/BuildingFacade.jsx';
 import { StatusBadge, PriorityBadge } from '../components/StatusBadge.jsx';
 
@@ -18,6 +20,9 @@ export default function MyRequests({ userId }) {
   const [lookupMsg, setLookupMsg] = useState(null);
   const seen = useRef({}); // id -> statusChangedAt already displayed
   const [latency, setLatency] = useState({}); // id -> ms between change and display (R08)
+  const listRef = useRef(null);
+  useFlip(listRef, [data, userId]);
+  const [announce, setAnnounce] = useState('');
 
   useEffect(() => {
     // R08: measure how long it took until a status change was displayed to this resident.
@@ -26,7 +31,8 @@ export default function MyRequests({ userId }) {
       const prev = seen.current[r.id];
       if (prev !== undefined && prev !== r.statusChangedAt) {
         next[r.id] = Date.now() - r.statusChangedAt;
-        toast(`${r.ref} is now: ${r.status}`, 'info');
+        toast(`${r.ref} is now: ${r.status}`, 'info', 'Live update');
+        setAnnounce(`Status update: ${r.ref} is now ${r.status}.`);
       }
       seen.current[r.id] = r.statusChangedAt;
     });
@@ -34,12 +40,7 @@ export default function MyRequests({ userId }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data]);
 
-  useEffect(() => {
-    seen.current = {};
-    setSelId(null);
-    setLatency({});
-    setLookupMsg(null);
-  }, [userId]);
+  // Note: switching person remounts this screen (App keys <main> by user), so state starts fresh.
 
   const selected = mine.find((r) => r.id === selId) ?? null;
   const open = mine.filter((r) => r.status !== 'Closed');
@@ -49,7 +50,7 @@ export default function MyRequests({ userId }) {
     const res = lookupByRef(lookup, userId);
     if (res.error) {
       setLookupMsg({ type: 'error', text: res.error });
-      toast(res.error, 'error');
+      toast(res.error, 'error', 'Find a request');
     } else {
       setLookupMsg(null);
       setSelId(res.request.id);
@@ -58,6 +59,9 @@ export default function MyRequests({ userId }) {
 
   return (
     <div className="stack">
+      <p className="visually-hidden" aria-live="polite">
+        {announce}
+      </p>
       <div className="home">
         <header className="hero" data-coach="home-hero">
           <h1 className="display">{resident.room}</h1>
@@ -78,10 +82,10 @@ export default function MyRequests({ userId }) {
           <p className="intro">
             {resident.name}, you see only your own requests. {open.length} open, {mine.length - open.length} fixed.
           </p>
-          {mine.length === 0 && <p>You have no requests yet. Choose "Report a problem" when something is broken.</p>}
-          <ul className="requests">
+          {mine.length === 0 && <Empty kind="building" title="No requests yet" text={'When something is broken, choose "Report a problem". Your request will light up your window here.'} />}
+          <ul className="requests" ref={listRef}>
             {mine.map((r) => (
-              <li key={r.id}>
+              <li key={r.id} data-flip={r.id}>
                 <button className={`request ${r.id === selId ? 'active' : ''}`} onClick={() => setSelId(r.id)} aria-pressed={r.id === selId}>
                   <span className="between">
                     <span className="ref">{r.ref}</span>

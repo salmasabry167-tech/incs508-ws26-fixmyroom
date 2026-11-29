@@ -1,4 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { reducedMotion } from '../motion.js';
+import { fmtDateTime } from '../util.js';
+import Icon from '../components/Icon.jsx';
 import { BUILDINGS, CATEGORIES, floorLabel, locationsFor, buildingName } from '../config.js';
 import { residentById, validateReport, findDuplicates, createRequest, requestsForResident, toast, setSession } from '../store.js';
 import ReqTag from '../components/ReqTag.jsx';
@@ -14,6 +17,9 @@ export default function ReportProblem({ userId }) {
   const [errors, setErrors] = useState({});
   const [dups, setDups] = useState([]);
   const [result, setResult] = useState(null);
+  const [sent, setSent] = useState(null); // button shows the confirmation before the ticket prints
+  const timer = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
   const building = BUILDINGS.find((b) => b.id === form.buildingId);
 
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v, ...(k === 'floor' ? { location: '' } : {}) }));
@@ -23,7 +29,7 @@ export default function ReportProblem({ userId }) {
     const file = e.target.files?.[0];
     if (!file) return set('photo', null);
     if (file.size > 700 * 1024) {
-      toast('This photo is too big (more than 700 KB). Choose a smaller photo.', 'error');
+      toast('This photo is too big (more than 700 KB). Choose a smaller photo.', 'error', 'Report form');
       e.target.value = '';
       return;
     }
@@ -38,7 +44,7 @@ export default function ReportProblem({ userId }) {
     setErrors(errs);
     if (Object.keys(errs).length) {
       setDups([]);
-      toast('Report not sent. Fix the marked fields and try again.', 'error');
+      toast('Report not sent. Fix the marked fields and try again.', 'error', 'Report form');
       return;
     }
     if (!force) {
@@ -49,10 +55,17 @@ export default function ReportProblem({ userId }) {
       }
     }
     const res = createRequest(form, resident);
-    setResult(res);
     setDups([]);
-    if (!res.emailOk) toast(`Report sent: ${res.request.ref}. The confirmation email did not go out.`, 'error');
-    else toast(`Report sent: ${res.request.ref}`, 'success');
+    if (reducedMotion()) setResult(res);
+    else {
+      setSent(res);
+      timer.current = setTimeout(() => {
+        setSent(null);
+        setResult(res);
+      }, 650);
+    }
+    if (!res.emailOk) toast(`Report sent: ${res.request.ref}. The confirmation email did not go out.`, 'error', 'Report form');
+    else toast(`Report sent: ${res.request.ref}`, 'success', 'Report form');
   }
 
   const mine = requestsForResident(userId);
@@ -65,12 +78,21 @@ export default function ReportProblem({ userId }) {
           <h2>
             Report sent <ReqTag ids={['R03']} />
           </h2>
-          <p>
-            Your reference number is <span className="ref big">{request.ref}</span>
-          </p>
-          <p>
-            <StatusBadge status={request.status} />
-          </p>
+          <div className="printer">
+            <div className="printer-slot" aria-hidden="true" />
+            <div className="ticket-clip">
+              <div className="ticket">
+                <span className="ticket-label">Your reference number</span>
+                <span className="ticket-no">{request.ref}</span>
+                <span className="ticket-meta">
+                  {request.location}, {buildingName(request.buildingId)}
+                  <br />
+                  {fmtDateTime(request.createdAt)}
+                </span>
+                <StatusBadge status={request.status} />
+              </div>
+            </div>
+          </div>
           {emailOk ? (
             <p>We sent a confirmation email with this number. You can also read it in the Email log.</p>
           ) : (
@@ -180,7 +202,7 @@ export default function ReportProblem({ userId }) {
           {form.photo && <img className="thumb" src={form.photo} alt="Your photo" />}
 
           {dups.length > 0 && (
-            <div className="notice act" role="alert">
+            <div className="notice act slide-in" role="alert">
               <strong>
                 This may already be reported <ReqTag ids="R02" />
               </strong>
@@ -189,7 +211,7 @@ export default function ReportProblem({ userId }) {
               </p>
               <ul className="stack-s">
                 {dups.map((d) => (
-                  <li key={d.id}>
+                  <li key={d.id} className="match">
                     <span className="ref">{d.ref}</span> {d.category}: {d.description} <StatusBadge status={d.status} />
                   </li>
                 ))}
@@ -207,7 +229,15 @@ export default function ReportProblem({ userId }) {
 
           {dups.length === 0 && (
             <div className="row">
-              <button type="submit">Send report</button>
+              <button type="submit" className={sent ? 'sent' : ''} disabled={!!sent} aria-live="polite">
+                {sent ? (
+                  <>
+                    <Icon name="check" size={20} /> Report sent
+                  </>
+                ) : (
+                  'Send report'
+                )}
+              </button>
             </div>
           )}
         </form>

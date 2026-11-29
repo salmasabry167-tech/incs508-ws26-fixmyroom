@@ -83,3 +83,14 @@ Fields marked `____` must be completed by the team after testing.
 - **Purpose:** Make the building the hero: SVG facade with window states for the resident, hover/tap panels, and a drag-and-drop key board for the head caretaker with a keyboard alternative. Updated design plan.
 - **Output produced:** `M1/prototype/DESIGN.md` (rewritten), `src/components/BuildingFacade.jsx` (replaces `BuildingPlan.jsx`), `src/components/Icon.jsx`, `src/components/Empty.jsx`, `src/motion.js`, `src/screens/AssignSchedule.jsx`, `src/screens/MyRequests.jsx`, `src/styles.css`.
 - **How verified / tested / modified:** The AI took screenshots at 1440 px and 390 px and fixed the problems it saw (a status badge overlapping the reference plate, pipes hidden behind the plant room, tabs wrapping on phones). A headless-Chrome script passed for: mouse drag onto a hook assigns the request, keyboard pick-up and Enter assigns it, focus stays on the moved key, an urgent unassigned key swings, the window panel shows only the resident's own requests (R09). Manual check by a team member: ____
+
+
+## Entry 10 - Redesign phase 2: motion system
+
+- **Date:** 2026-11-29
+- **Tool:** Claude Code
+- **Team member:** TEAM MEMBER: ____
+- **Purpose:** One set of motion tokens used everywhere: lift-style page transitions between roles (View Transitions API with a CSS fallback), floor indicator, field and error micro-interactions, send button that turns into the confirmation, reference number that prints like a ticket, duplicate warning that slides in and highlights the match, FLIP list reordering, toasts and email entries that name their source, count-up figures and drawn charts in the building log. Reports code is now lazy-loaded.
+- **Output produced:** `src/motion.css`, `src/motion.js` (useFlip, useCountUp), `src/components/Charts.jsx`, `src/components/Lift.jsx`, changes in `src/store.js` (transitions, message sources), `Toasts.jsx`, `EmailLog.jsx`, `ReportProblem.jsx`, `MyRequests.jsx`, `TaskList.jsx`, `Reports.jsx`, `App.jsx`.
+- **Bugs found and fixed while testing:** (1) The R08 "update shown in X s" badge never appeared, because a reset effect cleared the list of seen statuses right after mount. This bug was in the first version. (2) Three sample residents lived in rooms that do not exist on the plan (112, 210, 218). They now live in rooms 105, 205 and 203. The storage key changed to `fixmyroom.data.v2` so browsers load the corrected sample data.
+- **How verified / tested / modified:** The AI ran headless-Chrome scripts. All R01-R15 checks passed, including R08 with two tabs (update shown 0.02 s after the change), the send-button confirmation and the empty report. There were no console errors or warnings. Screenshots were reviewed; the auto-opening email log now folds away after 6 s so it does not cover the building, and the trend line became a running total. Manual check by a team member: ____

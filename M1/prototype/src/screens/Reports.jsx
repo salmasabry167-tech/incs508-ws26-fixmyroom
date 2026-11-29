@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react';
-import { useStore, staffById, residentById, toast } from '../store.js';
+import { useStore, staffById, toast } from '../store.js';
 import { BUILDINGS, STATUSES, buildingName } from '../config.js';
 import { fmtDate, fmtDateTime, fmtMinutes, toInputDate } from '../util.js';
 import ReqTag from '../components/ReqTag.jsx';
+import Empty from '../components/Empty.jsx';
+import { Figure, asCount, asMinutes, BarPairs, Trend } from '../components/Charts.jsx';
 import { StatusBadge } from '../components/StatusBadge.jsx';
 
 const DAY = 24 * 3600e3;
@@ -44,9 +46,20 @@ function buildReport(requests, { type, period, from, to, building, status }) {
     total: rows.filter((r) => r.buildingId === b.id).length,
     open: rows.filter((r) => r.buildingId === b.id && r.status !== 'Closed').length,
   }));
+  // received per day (per week for long periods) for the trend line
+  const days = Math.max(1, Math.round((end - start) / DAY));
+  const step = days > 45 ? 7 : 1;
+  // running total of requests received, so the line reads as the log filling up
+  const series = [];
+  for (let t = start; t < end; t += step * DAY) {
+    const until = Math.min(end, t + step * DAY);
+    series.push({ label: new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }), v: rows.filter((r) => r.createdAt < until).length });
+  }
   return {
     type,
     start,
+    series,
+    unit: step === 7 ? 'week' : 'day',
     end,
     rows,
     received: rows.length,
@@ -117,19 +130,23 @@ export default function Reports() {
         XLSX.utils.book_append_sheet(wb, ws, 'Report');
         XLSX.writeFile(wb, 'fixmyroom-report.xlsx');
       }
-      toast(`${kind === 'pdf' ? 'PDF' : 'Excel'} file downloaded.`, 'success');
+      toast(`${kind === 'pdf' ? 'PDF' : 'Excel'} file downloaded.`, 'success', 'Building log: download');
     } catch (err) {
       // R15: tell the user, keep the report on screen.
       setExportError(`The file was not created (${err.message}). Your report is still on screen. Try the download again.`);
-      toast('Download failed. The report is still on screen.', 'error');
+      toast('Download failed. The report is still on screen.', 'error', 'Building log: download');
     }
   }
 
   return (
     <div className="stack">
-    <section className="sheet stack">
-      <h2>Building log</h2>
-      <p className="intro">Choose what to look at, then create the report.</p>
+    <header className="board-head">
+      <div>
+        <h1 className="display">Building log</h1>
+        <p className="hero-line">How fast are problems fixed? Choose what to look at, then create the report.</p>
+      </div>
+    </header>
+    <section className="sheet stack" data-coach="reports">
       <form onSubmit={generate} className="filters">
         <label>
           Report type <ReqTag ids="R13" />
@@ -186,9 +203,13 @@ export default function Reports() {
       </form>
       {error && <p className="notice bad" role="alert">{error}</p>}
 
-      {!rep && !error && <p className="muted">Choose a report type and a period, then select "Create report".</p>}
+      {!rep && !error && <Empty kind="log" title="The log is ready" text={'Choose a report type and a period, then select "Create report".'} />}
 
-      {rep && rep.received === 0 && <p className="notice act">No requests found. Try a longer period or remove a filter.</p>}
+      {rep && rep.received === 0 && (
+        <div className="notice act">
+          <Empty kind="log" small title="No requests found" text="Nothing matches this period and these filters. Try a longer period or remove a filter." />
+        </div>
+      )}
 
       {rep && rep.received > 0 && (
         <>
@@ -211,24 +232,21 @@ export default function Reports() {
           {exportError && <p className="notice bad" role="alert">{exportError}</p>}
 
           <div className="figures">
-            <div className="figure">
-              <div className="num">{rep.received}</div>
-              <div className="what">Requests received</div>
-            </div>
-            <div className="figure">
-              <div className="num">{rep.completed}</div>
-              <div className="what">Completed</div>
-            </div>
-            <div className="figure">
-              <div className="num">{rep.open}</div>
-              <div className="what">Still open</div>
-            </div>
-            <div className="figure">
-              <div className={`num ${rep.avg == null ? 'words' : ''}`}>{fmtMinutes(rep.avg)}</div>
-              <div className="what">
-                Average repair time <ReqTag ids="R14" />
-              </div>
-            </div>
+            <Figure value={rep.received} label="Requests received" format={asCount} />
+            <Figure value={rep.completed} label="Completed" format={asCount} />
+            <Figure value={rep.open} label="Still open" format={asCount} />
+            <Figure value={rep.avg} label="Average repair time" format={asMinutes}>
+              <ReqTag ids="R14" />
+            </Figure>
+          </div>
+
+          <div className="charts">
+            {rep.type !== 'building' && <Trend points={rep.series} unit={rep.unit} title="Requests received, running total" />}
+            {rep.type === 'building' ? (
+              <BarPairs title="Requests per building" rows={rep.perBuilding.map((b) => ({ name: b.name, total: b.total, open: b.open }))} keys={['total', 'open']} labels={['Requests', 'Still open']} />
+            ) : (
+              <BarPairs title="Requests per caretaker / contractor" rows={rep.per} keys={['received', 'done']} labels={['Received', 'Completed']} />
+            )}
           </div>
 
           {(rep.type === 'overview' || rep.type === 'workload') && (

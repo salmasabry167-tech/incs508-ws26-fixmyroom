@@ -84,6 +84,7 @@ const P = {
     </>
   ),
   close: <path d="M6 6l12 12M18 6 6 18" />,
+  check: <path d="m4.5 12.5 5 5 10-11" />,
 };
 
 export function categoryIcon(category) {

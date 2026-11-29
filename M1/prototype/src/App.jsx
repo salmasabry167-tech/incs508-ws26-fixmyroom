@@ -1,12 +1,16 @@
-import { useStore, setSession, setSetting, resetData, STAFF } from './store.js';
+import { lazy, Suspense } from 'react';
+import { useStore, setSession, setSetting, resetData, STAFF, ROLE_FLOOR } from './store.js';
 import Toasts from './components/Toasts.jsx';
 import EmailLog from './components/EmailLog.jsx';
+import Lift from './components/Lift.jsx';
 import ReportProblem from './screens/ReportProblem.jsx';
 import MyRequests from './screens/MyRequests.jsx';
 import AssignSchedule from './screens/AssignSchedule.jsx';
 import TaskList from './screens/TaskList.jsx';
-import Reports from './screens/Reports.jsx';
 import Requirements from './screens/Requirements.jsx';
+
+// Reports (and the PDF / Excel code it loads) is only fetched when management opens it.
+const Reports = lazy(() => import('./screens/Reports.jsx'));
 
 const ROLES = [
   { id: 'resident', label: 'Resident', views: [['report', 'Report a problem'], ['myrequests', 'My requests']] },
@@ -22,6 +26,8 @@ function usersFor(role, residents) {
   const type = role === 'head' ? 'head' : role;
   return STAFF.filter((s) => s.type === type).map((s) => ({ id: s.id, name: s.name }));
 }
+
+const hasViewTransitions = typeof document !== 'undefined' && !!document.startViewTransition;
 
 export default function App() {
   const { data, session } = useStore();
@@ -46,9 +52,12 @@ export default function App() {
   return (
     <div className="app">
       <header className="topbar">
-        <div className="wordmark">
-          FixMyRoom
-          <span>CampusLiving Berlin</span>
+        <div className="brand">
+          <div className="wordmark">
+            FixMyRoom
+            <span>CampusLiving Berlin</span>
+          </div>
+          <Lift floor={ROLE_FLOOR[role.id]} />
         </div>
         <div className="viewas">
           <label>
@@ -85,7 +94,10 @@ export default function App() {
         </button>
       </nav>
 
-      <main>{screen}</main>
+      {/* key: each screen mounts fresh; without View Transitions a CSS lift animation runs instead */}
+      <main key={`${role.id}|${view}|${userId}`} className={hasViewTransitions ? '' : 'lift-enter'}>
+        <Suspense fallback={<p className="muted">Opening the building log...</p>}>{screen}</Suspense>
+      </main>
 
       <details className="demo">
         <summary>Demo tools</summary>

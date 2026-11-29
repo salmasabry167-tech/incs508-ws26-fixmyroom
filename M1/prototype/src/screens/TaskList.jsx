@@ -1,4 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { useFlip } from '../motion.js';
+import Icon, { categoryIcon } from '../components/Icon.jsx';
+import Empty from '../components/Empty.jsx';
 import { useStore, staffById, residentById, recordRepair, toast } from '../store.js';
 import { buildingName } from '../config.js';
 import { fmtDateTime, fmtMinutes } from '../util.js';
@@ -20,7 +23,7 @@ function RepairForm({ r, defaultName }) {
     if (!(Number(minutes) > 0)) errs.minutes = 'Enter the minutes you worked, for example 45.';
     if (!byName.trim()) errs.byName = 'Enter your name.';
     setErrors(errs);
-    if (Object.keys(errs).length) return toast('Repair not saved. Fix the marked fields and try again.', 'error');
+    if (Object.keys(errs).length) return toast('Repair not saved. Fix the marked fields and try again.', 'error', 'Caretaker: repair record');
     recordRepair(r.id, { what, minutes, byName });
   }
   return (
@@ -57,6 +60,8 @@ export default function TaskList({ userId }) {
   const tasks = data.requests
     .filter((r) => r.assigneeId === userId && r.status !== 'Closed')
     .sort((a, b) => (PRIO_ORDER[a.priority] ?? 9) - (PRIO_ORDER[b.priority] ?? 9));
+  const listRef = useRef(null);
+  useFlip(listRef, [data, userId]);
   const done = data.requests.filter((r) => r.assigneeId === userId && r.status === 'Closed').length;
 
   return (
@@ -67,9 +72,14 @@ export default function TaskList({ userId }) {
           {me.name}: {tasks.length} open, {done} done. The most urgent job is first.
         </p>
       </section>
-      {tasks.length === 0 && <p className="sheet">Nothing is assigned to you right now. New jobs appear here when the head caretaker assigns them.</p>}
+      {tasks.length === 0 && (
+        <div className="sheet">
+          <Empty kind="hook" title="No keys on your ring" text="Nothing is assigned to you right now. New jobs appear here when the head caretaker hangs a key on your hook." />
+        </div>
+      )}
+      <div className="stack" ref={listRef}>
       {tasks.map((r) => (
-        <article key={r.id} className={`task p-${r.priority ? r.priority.toLowerCase() : 'none'}`}>
+        <article key={r.id} data-flip={r.id} className={`task p-${r.priority ? r.priority.toLowerCase() : 'none'}`}>
           <div className="between">
             <span className="ref">{r.ref}</span>
             <span className="row">
@@ -77,7 +87,7 @@ export default function TaskList({ userId }) {
             </span>
           </div>
           <h3>
-            {r.location}, {buildingName(r.buildingId)}
+            <Icon name={categoryIcon(r.category)} size={24} /> {r.location}, {buildingName(r.buildingId)}
           </h3>
           <p>{r.description}</p>
           <p className="small muted">
@@ -92,6 +102,7 @@ export default function TaskList({ userId }) {
           {r.status === 'Awaiting confirmation' ? <p className="notice act small">Repair saved. We are waiting for the resident to confirm.</p> : <RepairForm r={r} defaultName={me.name} />}
         </article>
       ))}
+      </div>
     </div>
   );
 }

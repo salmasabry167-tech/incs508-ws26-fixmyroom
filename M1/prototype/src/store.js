@@ -1,10 +1,11 @@
 // Tiny external store: data in localStorage (shared across tabs), session in sessionStorage (per tab).
 // No backend: everything is simulated in the browser.
 import { useSyncExternalStore } from 'react';
+import { flushSync } from 'react-dom';
 import { isOpen, buildingName } from './config.js';
 import { isEmail } from './util.js';
 
-const DATA_KEY = 'fixmyroom.data.v1';
+const DATA_KEY = 'fixmyroom.data.v2';
 const SESSION_KEY = 'fixmyroom.session.v1';
 const H = 3600e3;
 const D = 24 * H;
@@ -25,12 +26,12 @@ function seedData() {
   const now = Date.now();
   const residents = [
     { id: 'r1', name: 'Amira Hassan', email: 'amira.hassan@student.example', buildingId: 'b1', room: 'Room 204' },
-    { id: 'r2', name: 'Lukas Becker', email: 'lukas.becker@student.example', buildingId: 'b1', room: 'Room 112' },
+    { id: 'r2', name: 'Lukas Becker', email: 'lukas.becker@student.example', buildingId: 'b1', room: 'Room 105' },
     { id: 'r3', name: 'Mei Tanaka', email: 'mei.tanaka@student.example', buildingId: 'b2', room: 'Room 305' },
     { id: 'r4', name: 'Carlos Ruiz', email: 'carlos.ruiz@student.example', buildingId: 'b3', room: 'Room 101' },
-    { id: 'r5', name: 'Nadia Petrova', email: 'nadia.petrova@student.example', buildingId: 'b2', room: 'Room 210' },
+    { id: 'r5', name: 'Nadia Petrova', email: 'nadia.petrova@student.example', buildingId: 'b2', room: 'Room 205' },
     // First-time resident: no email on file yet (R01/R02 demo)
-    { id: 'r6', name: 'New resident (first time)', email: '', buildingId: 'b3', room: 'Room 218' },
+    { id: 'r6', name: 'New resident (first time)', email: '', buildingId: 'b3', room: 'Room 203' },
   ];
   let n = 0;
   const mk = (o) => {
@@ -85,7 +86,7 @@ function seedData() {
     mk({ res: 'r2', b: 'b1', floor: 0, loc: 'Laundry room', cat: 'Appliance', desc: 'Washing machine 2 does not drain.', ageDays: 2, prio: 'High', as: 'c1', sched: 1 }),
     mk({ res: 'r3', b: 'b2', floor: 3, loc: 'Room 305', cat: 'Electrical', desc: 'Ceiling light flickers and buzzes.', ageDays: 1, prio: 'Urgent', as: 'k2' }),
     mk({ res: 'r4', b: 'b3', floor: 1, loc: 'Room 101', cat: 'Windows / doors', desc: 'Window handle came off.', ageDays: 6, prio: 'Low', as: 'c2', repair: { what: 'Replaced window handle and tightened hinges', min: 35, ago: 0.5 } }),
-    mk({ res: 'r5', b: 'b2', floor: 2, loc: 'Room 210', cat: 'Heating', desc: 'Radiator stays cold.', ageDays: 12, prio: 'High', as: 'c3', repair: { what: 'Bled radiator and replaced thermostat valve', min: 70, ago: 8 }, closed: 7 }),
+    mk({ res: 'r5', b: 'b2', floor: 2, loc: 'Room 205', cat: 'Heating', desc: 'Radiator stays cold.', ageDays: 12, prio: 'High', as: 'c3', repair: { what: 'Bled radiator and replaced thermostat valve', min: 70, ago: 8 }, closed: 7 }),
     mk({ res: 'r1', b: 'b1', floor: 2, loc: 'Room 204', cat: 'Furniture', desc: 'Desk drawer is jammed.', ageDays: 20, prio: 'Low', as: 'c1', repair: { what: 'Realigned drawer rails', min: 20, ago: 17 }, closed: 16 }),
     mk({ res: 'r2', b: 'b1', floor: -1, loc: 'Basement plant room', cat: 'Heating', desc: 'Boiler pressure gauge is in the red zone.', ageDays: 15, prio: 'Urgent', as: 'k1', repair: { what: 'Refilled expansion vessel and reset pressure', min: 120, ago: 14 }, closed: 13 }),
     mk({ res: 'r3', b: 'b2', floor: 1, loc: 'Shared kitchen', cat: 'Appliance', desc: 'Oven does not heat up.', ageDays: 28, prio: 'Normal', as: 'c3', repair: { what: 'Replaced heating element', min: 90, ago: 25 }, closed: 24 }),
@@ -158,7 +159,16 @@ export function useStore() {
   return { data, session };
 }
 
-export function setSession(patch) {
+// Each role lives on a floor of the house; changing role travels like a lift.
+export const ROLE_FLOOR = { management: 3, resident: 2, head: 0, caretaker: -1, contractor: -1 };
+const reduceMotion = () => {
+  try {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  } catch {
+    return false;
+  }
+};
+function applySession(patch) {
   session = { ...session, ...patch };
   try {
     sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
@@ -167,11 +177,29 @@ export function setSession(patch) {
   }
   emit();
 }
+export function setSession(patch) {
+  const nextRole = patch.role ?? session.role;
+  const nextView = patch.view ?? session.view;
+  const moves = nextRole !== session.role || nextView !== session.view || (patch.userId && patch.userId !== session.userId);
+  const from = ROLE_FLOOR[session.role] ?? 0;
+  const to = ROLE_FLOOR[nextRole] ?? 0;
+  document.documentElement.dataset.dir = to > from ? 'up' : to < from ? 'down' : 'along';
+  if (moves && document.startViewTransition && !reduceMotion()) {
+    document.startViewTransition(() => flushSync(() => applySession(patch)));
+  } else {
+    applySession(patch);
+  }
+}
 
 // ---------------------------------------------------------------- toasts
+// Which action caused a toast or an email; shown as "From: ..." so the demo audience sees the cause.
+let src = 'FixMyRoom';
+const from = (name) => {
+  src = name;
+};
 const toastListeners = new Set();
-export function toast(message, type = 'info') {
-  toastListeners.forEach((l) => l({ id: Math.random(), message, type }));
+export function toast(message, type = 'info', source = src) {
+  toastListeners.forEach((l) => l({ id: Math.random(), message, type, source }));
 }
 export function onToast(l) {
   toastListeners.add(l);
@@ -181,7 +209,7 @@ export function onToast(l) {
 // ---------------------------------------------------------------- email simulation
 export function sendEmail(to, subject, body) {
   const ok = !data.settings.emailFail;
-  data.emails = [{ id: Math.random(), at: Date.now(), to, subject, body, status: ok ? 'sent' : 'failed' }, ...data.emails].slice(0, 100);
+  data.emails = [{ id: Math.random(), at: Date.now(), to, subject, body, source: src, status: ok ? 'sent' : 'failed' }, ...data.emails].slice(0, 100);
   return ok;
 }
 export const clearEmails = () => {
@@ -193,6 +221,7 @@ export function setSetting(key, value) {
   saveData();
 }
 export function resetData() {
+  from('Demo tools');
   data = seedData();
   saveData();
   toast('Demo data is back to the sample data.', 'info');
@@ -258,6 +287,7 @@ export function createRequest(f, resident) {
     closedAt: null,
   };
   data.requests = [req, ...data.requests];
+  from('Report form');
   const emailOk = sendEmail(
     email,
     `FixMyRoom: request ${req.ref} received`,
@@ -288,6 +318,7 @@ function mutate(id, fn) {
 
 // ---------------------------------------------------------------- F2: assign / schedule / prioritize (R04-R06)
 export function setPriority(id, priority) {
+  from('Key board: priority');
   mutate(id, (r) => {
     r.priority = priority || null;
     r.history = [...r.history, { at: Date.now(), status: r.status, text: `Priority set to ${priority || 'none'}` }];
@@ -295,6 +326,7 @@ export function setPriority(id, priority) {
   toast(`Priority saved: ${priority || 'none'}`, 'success');
 }
 export function assignRequest(id, assigneeId) {
+  from('Key board: assign');
   const a = staffById(assigneeId);
   mutate(id, (r) => {
     r.assigneeId = assigneeId || null;
@@ -307,6 +339,7 @@ export function assignRequest(id, assigneeId) {
   if (a) toast(`Assigned to ${a.name}`, 'success');
 }
 export function scheduleRequest(id, whenIso) {
+  from('Key board: visit');
   if (!whenIso) return toast('Visit not saved. Choose a date and time first.', 'error');
   const t = new Date(whenIso).getTime();
   mutate(id, (r) => {
@@ -319,6 +352,7 @@ export function scheduleRequest(id, whenIso) {
 
 // ---------------------------------------------------------------- F4: closing (R10-R12)
 export function recordRepair(id, { what, minutes, byName }) {
+  from('Caretaker: repair record');
   mutate(id, (r) => {
     r.repair = { what: what.trim(), minutes: Number(minutes), byName: byName.trim(), doneAt: Date.now() };
     changeStatus(r, 'Awaiting confirmation', `Repair recorded by ${byName.trim()}: ${what.trim()}. Please confirm whether it is fixed.`);
@@ -326,6 +360,7 @@ export function recordRepair(id, { what, minutes, byName }) {
   toast('Repair saved. The resident is asked to confirm.', 'success');
 }
 export function confirmRepair(id, fixed) {
+  from('Resident: repair check');
   mutate(id, (r) => {
     r.confirmation = { fixed, at: Date.now() };
     if (fixed) {
