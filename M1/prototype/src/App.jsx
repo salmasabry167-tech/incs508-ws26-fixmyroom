@@ -3,6 +3,7 @@ import { useStore, setSession, setSetting, resetData, STAFF, ROLE_FLOOR } from '
 import Toasts from './components/Toasts.jsx';
 import EmailLog from './components/EmailLog.jsx';
 import Lift from './components/Lift.jsx';
+import HeaderTools, { usePrefs } from './components/HeaderTools.jsx';
 import ReportProblem from './screens/ReportProblem.jsx';
 import MyRequests from './screens/MyRequests.jsx';
 import AssignSchedule from './screens/AssignSchedule.jsx';
@@ -31,6 +32,7 @@ const hasViewTransitions = typeof document !== 'undefined' && !!document.startVi
 
 export default function App() {
   const { data, session } = useStore();
+  const prefs = usePrefs();
   const role = ROLES.find((r) => r.id === session.role) ?? ROLES[0];
   const users = usersFor(role.id, data.residents);
   const userId = users.some((u) => u.id === session.userId) ? session.userId : users[0].id;
@@ -59,6 +61,7 @@ export default function App() {
           </div>
           <Lift floor={ROLE_FLOOR[role.id]} />
         </div>
+        <HeaderTools prefs={prefs} />
         <div className="viewas">
           <label>
             Viewing as

@@ -133,7 +133,7 @@ export default function Reports() {
       toast(`${kind === 'pdf' ? 'PDF' : 'Excel'} file downloaded.`, 'success', 'Building log: download');
     } catch (err) {
       // R15: tell the user, keep the report on screen.
-      setExportError(`The file was not created (${err.message}). Your report is still on screen. Try the download again.`);
+      setExportError(`Reason: ${err.message}. Your report is still on screen. Try the download again.`);
       toast('Download failed. The report is still on screen.', 'error', 'Building log: download');
     }
   }
@@ -229,7 +229,11 @@ export default function Reports() {
               </button>
             </div>
           </div>
-          {exportError && <p className="notice bad" role="alert">{exportError}</p>}
+          {exportError && (
+            <div className="notice bad" role="alert">
+              <Empty kind="printer" small title="The file was not created" text={exportError} />
+            </div>
+          )}
 
           <div className="figures">
             <Figure value={rep.received} label="Requests received" format={asCount} />

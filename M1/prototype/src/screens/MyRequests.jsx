@@ -5,6 +5,7 @@ import { fmtDateTime, fmtMinutes } from '../util.js';
 import ReqTag from '../components/ReqTag.jsx';
 import { useFlip } from '../motion.js';
 import Empty from '../components/Empty.jsx';
+import Icon, { categoryIcon } from '../components/Icon.jsx';
 import BuildingFacade from '../components/BuildingFacade.jsx';
 import { StatusBadge, PriorityBadge } from '../components/StatusBadge.jsx';
 
@@ -91,8 +92,11 @@ export default function MyRequests({ userId }) {
                     <span className="ref">{r.ref}</span>
                     <StatusBadge status={r.status} />
                   </span>
-                  <span className="small">
-                    <strong>{r.location}</strong>, {r.category.toLowerCase()}
+                  <span className="small cat">
+                    <Icon name={categoryIcon(r.category)} size={18} />
+                    <span>
+                      <strong>{r.location}</strong>, {r.category.toLowerCase()}
+                    </span>
                   </span>
                   <span className="small muted">{r.description}</span>
                   {latency[r.id] != null && (
@@ -152,7 +156,9 @@ function Detail({ r, latency }) {
           {r.location}, {buildingName(r.buildingId)}
         </dd>
         <dt>Type</dt>
-        <dd>{r.category}</dd>
+        <dd className="cat">
+          <Icon name={categoryIcon(r.category)} size={20} /> {r.category}
+        </dd>
         <dt>Problem</dt>
         <dd>{r.description}</dd>
         <dt>Priority</dt>

@@ -5,6 +5,7 @@ import Icon from '../components/Icon.jsx';
 import { BUILDINGS, CATEGORIES, floorLabel, locationsFor, buildingName } from '../config.js';
 import { residentById, validateReport, findDuplicates, createRequest, requestsForResident, toast, setSession } from '../store.js';
 import ReqTag from '../components/ReqTag.jsx';
+import Empty from '../components/Empty.jsx';
 import BuildingFacade from '../components/BuildingFacade.jsx';
 import { StatusBadge } from '../components/StatusBadge.jsx';
 
@@ -97,6 +98,7 @@ export default function ReportProblem({ userId }) {
             <p>We sent a confirmation email with this number. You can also read it in the Email log.</p>
           ) : (
             <div className="notice bad" role="alert">
+              <Empty kind="mail" small />
               <strong>Your report was sent, but the confirmation email did not go out.</strong>
               <p>Write down your reference number: {request.ref}. You can follow your request under "My requests".</p>
             </div>

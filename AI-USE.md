@@ -94,3 +94,13 @@ Fields marked `____` must be completed by the team after testing.
 - **Output produced:** `src/motion.css`, `src/motion.js` (useFlip, useCountUp), `src/components/Charts.jsx`, `src/components/Lift.jsx`, changes in `src/store.js` (transitions, message sources), `Toasts.jsx`, `EmailLog.jsx`, `ReportProblem.jsx`, `MyRequests.jsx`, `TaskList.jsx`, `Reports.jsx`, `App.jsx`.
 - **Bugs found and fixed while testing:** (1) The R08 "update shown in X s" badge never appeared, because a reset effect cleared the list of seen statuses right after mount. This bug was in the first version. (2) Three sample residents lived in rooms that do not exist on the plan (112, 210, 218). They now live in rooms 105, 205 and 203. The storage key changed to `fixmyroom.data.v2` so browsers load the corrected sample data.
 - **How verified / tested / modified:** The AI ran headless-Chrome scripts. All R01-R15 checks passed, including R08 with two tabs (update shown 0.02 s after the change), the send-button confirmation and the empty report. There were no console errors or warnings. Screenshots were reviewed; the auto-opening email log now folds away after 6 s so it does not cover the building, and the trend line became a running total. Manual check by a team member: ____
+
+
+## Entry 11 - Redesign phase 3: visual polish and basement mode
+
+- **Date:** 2026-11-29
+- **Tool:** Claude Code
+- **Team member:** TEAM MEMBER: ____
+- **Purpose:** Full token system with a light theme and a high-contrast dark "basement mode" (18px base text, 56px touch targets, night view of the building). A "Show requirements" switch hides or shows the R01-R15 plates. Category icons in lists and details, display headlines on the home screens, illustrated empty and error states.
+- **Output produced:** `src/theme.css`, `src/components/HeaderTools.jsx`, changes in `App.jsx`, `MyRequests.jsx`, `TaskList.jsx`, `ReportProblem.jsx`, `Reports.jsx`, `main.jsx`.
+- **How verified / tested / modified:** The AI computed WCAG contrast for every text pair in both themes. All pass AA: the lowest is 4.9:1 in light and 6.8:1 in basement mode. Screenshots at 1440 px and 390 px, including basement mode, led to fixes: area labels invisible on dark glass, a heavy white roof, header switches wrapping on phones. The R01-R15 click-through and drag tests passed again with no console errors. Manual check by a team member: ____

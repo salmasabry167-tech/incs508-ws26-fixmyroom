@@ -67,7 +67,7 @@ export default function TaskList({ userId }) {
   return (
     <div className="stack">
       <section className="sheet stack-s">
-        <h2>{me.type === 'contractor' ? 'My jobs' : 'My tasks'}</h2>
+        <h1 className="display">{me.type === 'contractor' ? 'My jobs' : 'My tasks'}</h1>
         <p className="intro">
           {me.name}: {tasks.length} open, {done} done. The most urgent job is first.
         </p>
