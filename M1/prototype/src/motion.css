@@ -1,0 +1,103 @@
+/* FixMyRoom motion system. Tokens (--dur-*, --ease-*) live in styles.css :root.
+   Every animation here reports a change in the system. */
+
+/* ---------- page change = lift between floors (View Transitions, CSS fallback) */
+main { view-transition-name: page; }
+.lift { view-transition-name: lift; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: var(--dur-quick); }
+::view-transition-old(page) { animation: var(--dur-scene) var(--ease-in) both page-out-along; }
+::view-transition-new(page) { animation: var(--dur-scene) var(--ease-out) both page-in-along; }
+html[data-dir='up']::view-transition-old(page) { animation-name: page-out-up; }
+html[data-dir='up']::view-transition-new(page) { animation-name: page-in-up; }
+html[data-dir='down']::view-transition-old(page) { animation-name: page-out-down; }
+html[data-dir='down']::view-transition-new(page) { animation-name: page-in-down; }
+/* going up: the old floor sinks away below, the new floor arrives from above */
+@keyframes page-out-up { to { transform: translateY(18vh); opacity: 0; } }
+@keyframes page-in-up { from { transform: translateY(-18vh); opacity: 0; } }
+@keyframes page-out-down { to { transform: translateY(-18vh); opacity: 0; } }
+@keyframes page-in-down { from { transform: translateY(18vh); opacity: 0; } }
+@keyframes page-out-along { to { transform: translateX(-24px); opacity: 0; } }
+@keyframes page-in-along { from { transform: translateX(24px); opacity: 0; } }
+main.lift-enter { animation: page-in-along var(--dur-scene) var(--ease-out) both; }
+html[data-dir='up'] main.lift-enter { animation-name: page-in-up; }
+html[data-dir='down'] main.lift-enter { animation-name: page-in-down; }
+
+/* ---------- lift indicator */
+.lift { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; background: #14202c; color: #f7f8f6; border-radius: var(--r-ctl); }
+.lift-window { position: relative; display: inline-block; width: 30px; height: 36px; overflow: hidden; background: #0b1218; border-radius: 2px; }
+.lift-no { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 800 26px/1 var(--f-head); font-variation-settings: 'wdth' 75; color: var(--lamp); }
+.lift-no.roll-up { animation: roll-up var(--dur-scene) var(--ease-out); }
+.lift-no.roll-down { animation: roll-down var(--dur-scene) var(--ease-out); }
+@keyframes roll-up { from { transform: translateY(100%); } }
+@keyframes roll-down { from { transform: translateY(-100%); } }
+.lift-arrow { font-size: 10px; color: #4d6075; }
+.lift-arrow.on { color: var(--lamp); }
+
+/* ---------- fields */
+input, select, textarea { transition: border-color var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out), background-color var(--dur-quick) var(--ease-out); }
+input:focus, select:focus, textarea:focus { border-color: var(--action); box-shadow: inset 0 -4px 0 var(--action); }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; box-shadow: inset 0 -4px 0 var(--action), 0 0 0 6px var(--focus-ring); }
+.field-error { animation: err-in var(--dur-base) var(--ease-out); }
+@keyframes err-in { from { opacity: 0; transform: translateY(-4px); } }
+button { transition: background-color var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out), transform var(--dur-quick) var(--ease-out); }
+
+/* ---------- send button turns into the confirmation */
+button.sent, button.sent:hover, button.sent:disabled { display: inline-flex; align-items: center; gap: var(--s2); background: var(--surface); color: var(--action); border-color: var(--action); opacity: 1; animation: stamp var(--dur-slow) var(--ease-snap); }
+@keyframes stamp { from { transform: scale(0.92); } to { transform: scale(1); } }
+
+/* ---------- reference number prints like a ticket stub */
+.printer { position: relative; max-width: 360px; }
+.printer-slot { height: 14px; background: #14202c; border-radius: 7px; box-shadow: inset 0 4px 0 #0b1218; }
+.ticket-clip { overflow: hidden; margin: -7px 14px 0; padding-bottom: 2px; }
+.ticket { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: var(--s5) var(--s4) var(--s4); background: var(--surface-2); border: var(--bw) solid var(--ink); border-top: none; color: var(--ink); animation: print 1100ms steps(9, end) both; }
+.ticket-label { font-size: var(--t-small); color: var(--muted); }
+.ticket-no { font: 800 var(--t-h1)/1 var(--f-head); font-variation-settings: 'wdth' 80; letter-spacing: 0.02em; color: var(--action); }
+.ticket-meta { font-size: var(--t-small); padding-bottom: var(--s2); }
+@keyframes print { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+
+/* ---------- duplicate warning */
+.slide-in { animation: slide-in var(--dur-slow) var(--ease-out); }
+@keyframes slide-in { from { opacity: 0; transform: translateY(-10px); } }
+.match { position: relative; padding: var(--s1) var(--s2); isolation: isolate; }
+.match::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--attention); transform-origin: left; border-radius: 2px; animation: sweep 900ms var(--ease-out) 200ms both; }
+@keyframes sweep { 0% { transform: scaleX(0); opacity: 1; } 60% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0.35; } }
+
+/* ---------- toasts and email entries say where they came from */
+.toast { display: flex; flex-direction: column; gap: 2px; animation: toast-in var(--dur-base) var(--ease-out); }
+.toast.leaving { animation: toast-out var(--dur-base) var(--ease-in) both; }
+.toast-src { font-weight: 400; font-size: var(--t-small); color: #b9c3cd; }
+@keyframes toast-in { from { opacity: 0; transform: translateX(-24px); } }
+@keyframes toast-out { to { opacity: 0; transform: translateX(-24px); } }
+.mail.fresh { animation: mail-in var(--dur-slow) var(--ease-out); }
+@keyframes mail-in { from { opacity: 0; transform: translateX(32px); } }
+.mail-src { font-size: var(--t-small); color: var(--action); font-weight: 700; }
+.emaillog-head { display: flex; align-items: center; gap: var(--s2); }
+.state.st-failed { background: var(--danger); color: #f7f8f6; border-color: var(--danger); }
+
+/* ---------- charts (building log) */
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--s5); }
+.chart { margin: 0; padding-top: var(--s3); border-top: 6px solid var(--ink); }
+.chart-title { font: 700 var(--t-lead)/1.2 var(--f-head); margin-bottom: var(--s3); }
+.chart-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart-grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+.chart-label { fill: var(--ink); font: 700 14px var(--f-body); }
+.chart-value { fill: var(--muted); font: 700 12px var(--f-body); font-variant-numeric: tabular-nums; }
+.chart-value.moving { transition: transform var(--dur-slow) var(--ease-out); }
+.bar { transform-box: fill-box; transform-origin: left center; transition: transform var(--dur-slow) var(--ease-out); }
+.bar.b-0 { fill: var(--action); }
+.bar.b-1 { fill: var(--attention); stroke: var(--ink); stroke-width: 1.5; }
+.key-sw.b-0 { background: var(--action); }
+.key-sw.b-1 { background: var(--attention); }
+.chart-key { display: flex; gap: var(--s4); font-size: var(--t-small); margin-top: var(--s2); }
+.chart-key li { display: inline-flex; align-items: center; gap: 6px; }
+.key-sw { display: inline-block; width: 18px; height: 12px; border: 1.5px solid var(--ink); }
+.trend { fill: none; stroke: var(--action); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.trend-dot { fill: var(--surface); stroke: var(--action); stroke-width: 2.5; }
+
+/* ---------- reduced motion: instant state changes */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(page), ::view-transition-new(page), ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  main.lift-enter, .ticket, .lift-no { animation: none; }
+  .bar, .chart-value.moving { transition: none; }
+}

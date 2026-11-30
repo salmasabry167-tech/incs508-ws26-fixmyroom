@@ -1,0 +1,76 @@
+/* Themes and display preferences.
+   Basement mode: dark, high contrast, larger type and touch targets, for caretakers
+   in plant rooms and cellars. Contrast of every text pair is listed in DESIGN.md. */
+
+html[data-theme='basement'] {
+  font-size: 112.5%; /* 18px base */
+  color-scheme: dark;
+  --bg: #0d141b;
+  --bg-2: #16202a;
+  --surface: #17212b;
+  --surface-2: #1f2b37;
+  --ink: #f2f4f1;
+  --muted: #b9c3cd;
+  --action: #8cc2ff;
+  --action-hover: #b3d7ff;
+  --on-action: #0d141b;
+  --action-tint: #1c3048;
+  --attention: #ffd24a;
+  --attention-hover: #ffe07a;
+  --attention-tint: #3b3112;
+  --danger: #ff8a7a;
+  --danger-tint: #3a1a17;
+  --glass: #060a0e;
+  --glass-line: #24323f;
+  --lamp: #ffd45c;
+  --fixed-glow: #cfe3ff;
+  --wall: #1e2a36;
+  --line: #5b6b7b;
+  --grid: rgba(140, 194, 255, 0.06);
+  --focus: #f2f4f1;
+  --focus-ring: #ffd24a;
+  --tap: 56px;
+  --lift: 4px 4px 0 #000;
+}
+html[data-theme='basement'] button { padding: var(--s3) var(--s5); }
+html[data-theme='basement'] .toast { border: 2px solid var(--line); border-left-width: 10px; }
+html[data-theme='basement'] .board { background-image: radial-gradient(circle, rgba(242, 244, 241, 0.14) 2px, transparent 2.5px); }
+html[data-theme='basement'] .wordmark { box-shadow: inset 0 0 0 2px var(--action), inset 0 0 0 4px var(--on-action); }
+html[data-theme='basement'] .task button { min-height: 64px; }
+
+/* text on tints follows the theme ink */
+.notice.act, .state.st-reopened { color: var(--ink); }
+
+/* requirement plates can be hidden for a clean demo view */
+html[data-reqs='off'] .reqtag { display: none; }
+
+/* header tools */
+.tools { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; margin-left: auto; }
+.switch { display: inline-flex; align-items: center; gap: var(--s2); min-height: var(--tap); padding: var(--s1) var(--s3); color: var(--ink); background: var(--surface); border: var(--bw) solid var(--ink); font-weight: 700; font-size: var(--t-small); }
+.switch:hover { background: var(--action-tint); border-color: var(--ink); }
+.switch-track { position: relative; display: inline-block; width: 36px; height: 20px; border: 2px solid var(--ink); border-radius: 10px; background: var(--surface-2); }
+.switch-thumb { position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); transition: transform var(--dur-base) var(--ease-snap); }
+.switch.on .switch-track { background: var(--action); border-color: var(--action); }
+.switch.on .switch-thumb { transform: translateX(16px); background: var(--on-action); }
+
+/* category icons in lists */
+.cat { display: inline-flex; align-items: center; gap: 6px; }
+.request .cat .icon { color: var(--action); }
+
+@media (max-width: 600px) {
+  .tools { margin-left: 0; width: 100%; }
+  .switch { flex: 1 1 150px; justify-content: space-between; }
+}
+
+/* phase 3 review fixes */
+.area-label { fill: #f7f8f6; }
+html[data-theme='basement'] .parapet, html[data-theme='basement'] .wall-dark, html[data-theme='basement'] .canopy { fill: #3a4856; }
+.switch .short { display: none; }
+@media (max-width: 600px) {
+  .switch .long { display: none; }
+  .switch .short { display: inline; }
+  .switch { flex: 1 1 0; min-width: 0; }
+}
+.switch-label { white-space: nowrap; }
+.switch-track { flex: none; }
+@media (max-width: 600px) { .switch { padding: var(--s1) var(--s2); gap: 6px; } }
