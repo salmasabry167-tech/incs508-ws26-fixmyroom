@@ -46,7 +46,7 @@ M1/prototype/  prototype source code
 ```
 
 ## Team
-
+Team name : Re
 | Student ID | Name          | GitHub                                                       |
 | ---------- | ------------- | ------------------------------------------------------------ |
 | 16001781   | Hagar Osama   | [hagarosama16001781](https://github.com/hagarosama16001781)   |
@@ -54,5 +54,5 @@ M1/prototype/  prototype source code
 | 16001642   | Salma Sabry   | [salmasabry167-tech](https://github.com/salmasabry167-tech)   |
 | 16004309   | Marwan Moataz | [marwanmandour](https://github.com/marwanmandour)             |
 | 16008749   | Mariam Hatem  | [mariamhatem949-ui](https://github.com/mariamhatem949-ui)     |
-| 16008825   | Mohanad Hany  | [muhanndhany16008825](https://github.com/muhanndhany16008825) |
-| 16005606   | Yassin Amr    | [mashalyy12](https://github.com/mashalyy12)                   |
+| 16008825   | Mohannd Hany  | [muhanndhany16008825](https://github.com/muhanndhany16008825) |
+| 16005606   | Yassin mashaly   | [mashalyy12](https://github.com/mashalyy12)                   |
