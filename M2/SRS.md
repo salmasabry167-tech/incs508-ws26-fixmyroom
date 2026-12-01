@@ -129,20 +129,20 @@ Head Caretaker: How to assign, prioritize, and schedule work.
 
 Caretakers: How to view assigned tasks and record repairs.
 
-Management: How to view performance reports.
+Management: How to receive escalated urgent requests
 
 ## 2.7 Assumptions and Dependencies
 Assumptions:
-The residents have access to the internet and a device to submit maintenance requests and residents provide correct information when reporting a problem also residents have valid email addresses to receive confirmation emails and caretaker and the head caretaker can access the system during their work and management will have access to the reports and performance information they need.
+The residents have access to the internet and a device to submit maintenance requests and residents provide correct information when reporting a problem also residents have valid email addresses to receive confirmation emails and caretaker and the head caretaker can access the system during their work and management will have access to escalated urgent requests
 
 Dependencies: 
- Email service is needed to send confirmation and notification emails and internet connection is needed to access the web- based system and database is needed to store maintenance requests , resident information and repair records.
+ Email service is needed to send confirmation and notification emails, and internet connection is needed to access the web- based system and database is needed to store maintenance requests, resident information and repair records and notifications is needed to reach the responsible staff
 
 # 3. External Interface Requirements
 
 ## 3.1 User Interfaces
 FixMyRoom will have a simple web interface that can be used by residents, caretakers, housing-office staff, and management.
-Users will log in using their Google account or their university email and password , then the interface will show different options depending on the user's role. The system will provide pages for reporting maintenance problems, managing requests, tracking request status, closing requests, and viewing reports. It will use buttons , menus forms and messages and it will also show error messages which means that the interface is responsive. 
+Users will log in using their Google account or their university email and password , then the interface will show different options depending on the user's role. The system will provide pages for reporting maintenance problems, managing requests, tracking request status, closing requests, and urgent requests and safety alerts. It will use buttons, menus forms and messages and it will also show error messages which means that the interface is responsive. 
 
 
 ## 3.2 Hardware Interfaces
@@ -152,7 +152,7 @@ The system can be used or is compatible with desktops , laptops or even mobile p
 The system will use REACT for the frontend part , Node.js for the backend and PostgreSQL for the database. The frontend will communicate with the backend to send and receive information like maintenance requests , user information , assignments and schedules. The backend stores and receives system information from the database. Emails will be used to send notifications to users and system will use university email/password for authentication 
 
 ## 3.4 Communications Interfaces
-The system will use HTTPS for communication between the user's device and the FixMyRoom system and will use REST for communication between the frontend and backend. System will use network communication to manage information like maintenance requests, assignments, status updates, and reports. The system will also support notifications to users when maintenance information is updated.
+The system will use HTTPS for communication between the user's device and the FixMyRoom system and will use REST for communication between the frontend and backend. System will use network communication to manage information like maintenance requests, assignments, status updates. The system will also support notifications to users when maintenance information is updated.
 
 
 
@@ -273,7 +273,6 @@ REQ-12: If the resident confirms that the repair was done as a system they shoul
 
 
 ## [Deleted] 4.5 System Feature 5
-Management Reports
 
 ### 4.5.1 Description and Priority
 
