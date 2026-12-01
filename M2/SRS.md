@@ -59,13 +59,13 @@ Copyright © 1999 by Karl E. Wiegers. Permission is granted to use, modify, and 
 # Revision History
 
 | Name | Date | Reason For Changes | Version |
-|---|---|---|---|
+|Team | 1 December 2026 | Added F6, removed F5, and updated requirements | 2.0 
 
 # 1. Introduction
 
 ## 1.1 Purpose
 
-The purpose of this document is to present a detailed description of FixMyRoom maintenance request management system. The document covers the five features: reporting, assigning and scheduling, tracking, closing, and Emergency and urgent management. The interfaces of the system, what the system will do, the constraints under which it must operate and how the system will react to external stimuli. This document is intended for both the stakeholders and the developers of the system. This SRS document is being submitted to CampusLiving Berlin for approval.
+The purpose of this document is to provide a detailed description of the FixMyRoom maintenance request management system. The document describes the system features, including reporting problems, assigning and scheduling work, tracking request status, closing requests, and handling emergency and urgent maintenance requests. It also describes the system interfaces, requirements, constraints, and how the system responds to different user actions. This document is intended for the stakeholders and developers of the system. This SRS document is being submitted to CampusLiving Berlin for approval.
 
 ## 1.2 Document Conventions
 
@@ -272,7 +272,7 @@ REQ-11: As a resident i should be able to record on the system wether the repair
 REQ-12: If the resident confirms that the repair was done as a system they should close the request , If it was not fixed the request must remain open (FR)
 
 
-## [Deleted] 4.5 System Feature 5
+## [deleted] 4.5 System Feature 5
 
 ### 4.5.1 Description and Priority
 
@@ -280,11 +280,11 @@ REQ-12: If the resident confirms that the repair was done as a system they shoul
 
 ### 4.5.3 Functional Requirements
 
-[Deleted] REQ-13: The system should let management create a report by choosing the report type, the time period, and optional filters like building or status. (FR)
+[deleted] REQ-13: The system should let management create a report by choosing the report type, the time period, and optional filters like building or status. (FR)
 
-[Deleted] REQ-14: Each report should show how many requests were received, completed, and still open, the average repair time, and how many requests each caretaker or external contractor handled. (FR)
+[deleted] REQ-14: Each report should show how many requests were received, completed, and still open, the average repair time, and how many requests each caretaker or external contractor handled. (FR)
 
-[Deleted] REQ-15: The system should let management export the report as a PDF or Excel file. (FR)
+[deleted] REQ-15: The system should let management export the report as a PDF or Excel file. (FR)
 
 ## 4.6 System Feature 6
 Emergency and Urgent Maintenance
@@ -305,15 +305,15 @@ This feature has High priority because it helps staff identify emergencies and r
 -If a safety hazard is reported, the system immediately displays a warning to the resident and alerts the responsible staff.
 ### 4.6.3 Functional Requirements
 
-[New] REQ-16: The system should allow residents to choose whether the request is urgent or not (FR).
+[new] REQ-16: The system should allow residents to choose whether the request is urgent or not (FR).
 
-[New] REQ-17:The system should allow the head caretaker to view the urgent request confirm its severity and confirm its priority(FR).
+[new] REQ-17:The system should allow the head caretaker to view the urgent request confirm its severity and confirm its priority(FR).
 
-[New] REQ-18:The system should apply different response-time targets to urgent requests based on their severity(FR).
+[new] REQ-18:The system should apply different response-time targets to urgent requests based on their severity(NFR).
 
-[New] REQ-19:if the head caretaker doesn't review the urgent request within the defined time the system sends a reminder if it remains unreviewed, the system escalates it to housing management(FR).
+[new] REQ-19:if the head caretaker doesn't review the urgent request within 5 minutes the system sends a reminder if it remains unreviewed, the system escalates it to housing management(FR).
 
-[New] REQ-20:The system should send alert to the responsible staff and send safety message to the residents after sending the safety hazard(FR).
+[new] REQ-20:The system should send alert to the responsible staff and send safety message to the residents after sending the safety hazard(FR).
 
 
 
