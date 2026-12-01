@@ -44,6 +44,7 @@ Copyright © 1999 by Karl E. Wiegers. Permission is granted to use, modify, and 
   - 4.3 System Feature 3
   - 4.4 System Feature 4
   - 4.5 System Feature 5
+  - 4.6 System feature 6
 - 5. Other Nonfunctional Requirements
   - 5.1 Performance Requirements
   - 5.2 Safety Requirements
@@ -64,11 +65,11 @@ Copyright © 1999 by Karl E. Wiegers. Permission is granted to use, modify, and 
 
 ## 1.1 Purpose
 
-The purpose of this document is to present a detailed description of FixMyRoom maintenance request management system. The document covers the five features: reporting, assigning and scheduling, tracking, closing, and management reports. The interfaces of the system, what the system will do, the constraints under which it must operate and how the system will react to external stimuli. This document is intended for both the stakeholders and the developers of the system. This SRS document is being submitted to CampusLiving Berlin for approval.
+The purpose of this document is to present a detailed description of FixMyRoom maintenance request management system. The document covers the five features: reporting, assigning and scheduling, tracking, closing, and Emergency and urgent management. The interfaces of the system, what the system will do, the constraints under which it must operate and how the system will react to external stimuli. This document is intended for both the stakeholders and the developers of the system. This SRS document is being submitted to CampusLiving Berlin for approval.
 
 ## 1.2 Document Conventions
 
-This document uses bold font for heading and subheading and the main sections follow a numbered structure and the stimulus/response sequences uses bullet points and each feature has a unique f1 to f5 and each functional requirement has unique identifier R01 to R15and labelled as FR, NFR or C and the features priorities are identified as High, Medium or Low and requirements follow the features priority
+This document uses bold font for heading and subheading and the main sections follow a numbered structure and the stimulus/response sequences uses bullet points and each feature has a unique f1 to f6 and each functional requirement has unique identifier R01 to R20 and labelled as FR, NFR or C and [New], [modified], [deleted] and the features priorities are identified as High, Medium or Low and requirements follow the features priority
 
 ## 1.3 Intended Audience and Reading Suggestions
 
@@ -90,7 +91,7 @@ Our refrence title is FixMyRoom maintance Requests for student Housing date is w
 
 ## 2.1 Product Perspective
 
-CampusLiving Berlin  currently uses emails and paper forms to receive maintenance requests this causes requests to get lost , duplicated or remain unanswered FixMyRoom is a new software system that replaces the existing manual reporting process residents submit maintenance reports caretaker repair the problem external contractor handle larger jobs the housing office handles complaints and costs management receives reports and approves budgets
+CampusLiving Berlin  currently uses emails and paper forms to receive maintenance requests this causes requests to get lost , duplicated or remain unanswered FixMyRoom is a new software system that replaces the existing manual reporting process residents submit maintenance reports caretaker repair the problem external contractor handle larger jobs the housing office handles complaints and costs management receives reports and approves budgets and residents can flag their maintenance requests as urgent and the head caretaker review the requests and confirms its severity and priority and when a safety hazard is reported the system warns the residents and alerts the responsible staff
 
 ## 2.2 Product Functions
 FixMyRoom includes five main functions:
@@ -103,7 +104,7 @@ FixMyRoom includes five main functions:
 
 -Closing Requests: Explain how repair details are recorded and how residents confirm the repair.
 
--Management Reports: Explain how management monitors maintenance performance.
+-Emergency and urgent maintenance: Explain how urgent problems be treated and solved 
 
 ## 2.3 User Classes and Characteristics
 According to FixMyRoom there is many user classes as Residents : they report problems and track requests , Head caretaker : assign , prioritize and schedule work ,caretakers: make the maintenance repairs , External contractors : Handle larger maintenance jobs , Housing office: handle contracts , complaints and costs and management : review reports and approve budgets. primary users are : Residents , caretaker and head caretakers secondary ones are : external contractors and Housing office and Managements
@@ -271,35 +272,52 @@ REQ-11: As a resident i should be able to record on the system wether the repair
 REQ-12: If the resident confirms that the repair was done as a system they should close the request , If it was not fixed the request must remain open (FR)
 
 
-## 4.5 System Feature 5
+## [Deleted] 4.5 System Feature 5
 Management Reports
 
 ### 4.5.1 Description and Priority
-This feature lets the housing management see how the maintenance work is going. They can check how many requests came in, how many are finished, how many are still open, how long repairs usually take, and how much work each caretaker or contractor has done. It helps management notice problems that keep repeating in the same building and decide where more help is needed. This feature has medium priority, because the maintenance process can work without it, but management needs it to make good decisions.
 
 ### 4.5.2 Stimulus/Response Sequences
 
-- Management opens the reports page.
-
-- Management chooses the time period (weekly, monthly, or a custom date range) and can filter by building if they want.
-
-- The system checks the options chosen.
-
-- The system collects the maintenance data and creates the report.
-
-- The system displays the report with tables and summary numbers.
-
-- If there is no data for that period, the system shows a "no data found" message.
-
-- If the export fails, the system tells the user and keeps the report on the screen.
-
 ### 4.5.3 Functional Requirements
 
-REQ-13: The system should let management create a report by choosing the report type, the time period, and optional filters like building or status. (FR)
+[Deleted] REQ-13: The system should let management create a report by choosing the report type, the time period, and optional filters like building or status. (FR)
 
-REQ-14: Each report should show how many requests were received, completed, and still open, the average repair time, and how many requests each caretaker or external contractor handled. (FR)
+[Deleted] REQ-14: Each report should show how many requests were received, completed, and still open, the average repair time, and how many requests each caretaker or external contractor handled. (FR)
 
-REQ-15: The system should let management export the report as a PDF or Excel file. (FR)
+[Deleted] REQ-15: The system should let management export the report as a PDF or Excel file. (FR)
+
+## 4.6 System Feature 6
+Emergency and Urgent Maintenance
+
+### 4.6.1 Description and Priority
+This feature has High priority because it helps staff identify emergencies and respond faster, especially when safety is involved. Residents flag urgent problems, the head caretaker reviews and confirms their urgency and the system notifies the responsible staff
+
+
+### 4.6.2 Stimulus/Response Sequences
+-The resident submits a maintenance request and flags it as urgent.
+
+-The head caretaker reviews the request and confirms its priority and assigns it to a caretaker or contractor.
+
+-The system notifies the assigned staff member and updates the resident.
+
+-If the request is not reviewed within the defined time, the system sends a reminder and escalates it to housing management if necessary.
+
+-If a safety hazard is reported, the system immediately displays a warning to the resident and alerts the responsible staff.
+### 4.6.3 Functional Requirements
+
+[New] REQ-16: The system should allow residents to choose whether the request is urgent or not (FR).
+
+[New] REQ-17:The system should allow the head caretaker to view the urgent request confirm its severity and confirm its priority(FR).
+
+[New] REQ-18:The system should apply different response-time targets to urgent requests based on their severity(FR).
+
+[New] REQ-19:if the head caretaker doesn't review the urgent request within the defined time the system sends a reminder if it remains unreviewed, the system escalates it to housing management(FR).
+
+[New] REQ-20:The system should send alert to the responsible staff and send safety message to the residents after sending the safety hazard(FR).
+
+
+
 
 
 # 5. Other Nonfunctional Requirements
