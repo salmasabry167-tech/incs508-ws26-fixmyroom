@@ -45,7 +45,7 @@ AI was used **only to update the prototype** (`M2/prototype/`). It was **not** u
 
 - **Date:** 7 December 2026
 - **Tool:** Claude Code (Anthropic)
-- **Team member:** ________
+- **Team member:** Mohanad Hany
 - **Prompt (summary):** "Help me build the Milestone 2 prototype. Our team already changed the SRS: we removed one feature and added a new one. Read our SRS in the `M2` folder on the `Itr2` branch and do not change it. Start from our Milestone 1 prototype, keep the same design, and help me build the changes: take out the removed feature (F5) and add the new one (F6, emergency and urgent maintenance)."
 - **How the AI helped us build it:** It wrote the code for these steps, following our SRS:
   1. Copied the Milestone 1 prototype into `M2/prototype/`, so F1 to F4 and the design stayed the same.
@@ -62,7 +62,7 @@ AI was used **only to update the prototype** (`M2/prototype/`). It was **not** u
 
 - **Date:** 8 December 2026
 - **Tool:** Claude Code (Anthropic)
-- **Team member:** ________
+- **Team member:** Mohanad Hany
 - **Prompt (summary):** "Can you make a new, unique design for the new feature, so that everyone sees the difference? Use your UI and UX design skills."
 - **How the AI helped us build it:** It gave F6 its own look, different from the blue design of F1 to F4. When a request is urgent, the whole page turns fire-alarm red. It built a break-glass alarm box for "Is it urgent?", warning signs to choose a safety hazard, an alarm panel that shows where each urgent request is, a countdown dial, and large buttons for the severity. What the feature does did not change.
 - **Output:** `src/components/Alarm.jsx`, a new `src/urgent.css`, and updated Urgent desk, Escalations and report screens in `M2/prototype/`.
