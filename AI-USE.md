@@ -34,3 +34,36 @@ Three team members worked on the prototype with the AI: Mohanad Hany, Yassin Amr
 - **How the AI helped:** It built the four phases and took screenshots at desktop and phone sizes after each one. It found and fixed two bugs from the first version: the "update shown within 10 seconds" note for REQ-8 never appeared, and three sample residents lived in rooms that do not exist on the building plan. It also helped write the README files and explained how to deploy the prototype on Vercel.
 - **Output:** the building facade, drag-and-drop key board, animations, basement mode, icons, the guided demo, the updated `DESIGN.md` and `M1/prototype/README.md`, and the simplified root `README.md`. Each phase was saved as a separate git commit.
 - **How it was verified:** After each phase the AI ran automated browser tests for all 15 requirements, drag-and-drop, the two-tab live update (REQ-8), the guided demo and reduced motion. All passed with no errors. We tested the deployed prototype (https://prototype-amber-eta.vercel.app) and the guided demo ourselves.
+
+---
+
+# Milestone 2
+
+AI was used **only to update the prototype** (`M2/prototype/`). It was **not** used to write or edit the SRS (`M2/SRS.md`) or to decide its tags.
+
+## Prompt 4: help us build the Milestone 2 prototype
+
+- **Date:** 7 December 2026
+- **Tool:** Claude Code (Anthropic)
+- **Team member:** ________
+- **Prompt (summary):** "Help me build the Milestone 2 prototype. Our team already changed the SRS: we removed one feature and added a new one. Read our SRS in the `M2` folder on the `Itr2` branch and do not change it. Start from our Milestone 1 prototype, keep the same design, and help me build the changes: take out the removed feature (F5) and add the new one (F6, emergency and urgent maintenance)."
+- **How the AI helped us build it:** It wrote the code for these steps, following our SRS:
+  1. Copied the Milestone 1 prototype into `M2/prototype/`, so F1 to F4 and the design stayed the same.
+  2. Removed F5: the reports, the charts and the PDF and Excel download.
+  3. Built the question "Is it urgent?" on the report form (REQ-16).
+  4. Built the Urgent desk, where the head caretaker confirms severity and priority (REQ-17), with a different response time for each severity (REQ-18).
+  5. Built the 5-minute clock that sends a reminder and then escalates the request to management (REQ-19).
+  6. Built the safety message for the resident and the red alert for the staff (REQ-20).
+  7. Chose example values where our SRS gives none: response times of 1, 4 and 24 hours, and 5 more minutes before escalation.
+- **Output:** the working prototype in `M2/prototype/`, with run instructions, an updated guided demo and a traceability table.
+- **How it was verified:** The AI tested all 17 active requirements in a browser at desktop and phone sizes, and all checks passed. It found and fixed one bug: the safety alert did not come back when the resident said the repair was not fixed. Checked by the team: ________
+
+## Prompt 5: help us design the new feature
+
+- **Date:** 8 December 2026
+- **Tool:** Claude Code (Anthropic)
+- **Team member:** ________
+- **Prompt (summary):** "Can you make a new, unique design for the new feature, so that everyone sees the difference? Use your UI and UX design skills."
+- **How the AI helped us build it:** It gave F6 its own look, different from the blue design of F1 to F4. When a request is urgent, the whole page turns fire-alarm red. It built a break-glass alarm box for "Is it urgent?", warning signs to choose a safety hazard, an alarm panel that shows where each urgent request is, a countdown dial, and large buttons for the severity. What the feature does did not change.
+- **Output:** `src/components/Alarm.jsx`, a new `src/urgent.css`, and updated Urgent desk, Escalations and report screens in `M2/prototype/`.
+- **How it was verified:** The AI repeated the browser test of all 17 active requirements and all checks passed. It checked screenshots at desktop and phone sizes in both themes and fixed the layout problems it found. Checked by the team: ________
